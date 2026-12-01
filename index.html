@@ -13,7 +13,7 @@
 <title>Karen Tinoco</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <style>
 /* Layout: one profile column of stacked section panels under a banner hero, LinkedIn-style, in Karen's own navy and signal blue */
 :root{
@@ -484,6 +484,151 @@ h3{font-family:var(--f-body);font-weight:600}
 @media (max-width:899px){.about-grid{grid-template-columns:minmax(0,1fr);gap:20px}}
 .fb-hint{font-size:13px;color:var(--muted);margin:10px 0 0}
 #feedback .email a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== The Human Element theme ===== */
+
+/* ===== The Human Element look: one dark navy theme, glow blue and gold (matches Karen's consulting firm page) ===== */
+:root:not(#_){
+  --bg:#0A1536;--panel:#0F1D47;--ink:#EAF0FF;--muted:#A3B3D9;--line:#22376F;
+  --accent:#8DB4FF;--accent-ink:#0A1536;--accent-soft:#18295C;--tile:#18295C;--tile-ink:#EAF0FF;
+  --navy:#081030;--gold:#E3B65E;--gold2:#E3B65E;--ok:#8DB4FF;--foot-bg:#081030;--foot-ink:#EAF0FF;--foot-muted:#A3B3D9;
+  --glow:rgba(125,165,255,.55);
+  --teal:#8DB4FF;--blue:#A9C4FF;--plum:#C7A8F0;--terra:#F0A487;--sage:#B9C7FF;--n:#8DB4FF;
+  --f-display:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --f-cond:"Oswald","Arial Narrow","Helvetica Neue",sans-serif;
+  --f-read:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{background:var(--bg)}
+.wrap{max-width:1120px}
+
+/* reading text in the serif body face */
+.about-text p,.lead-q,.intro,.pil p,.pcard p,.proj p,.app p,.bk p,.nl .body p,.entry .desc,.role p,.art p{font-family:var(--f-read);font-size:17px;line-height:1.6;color:var(--ink)}
+.pil p,.proj p,.app p,.bk p,.nl .body p,.art p{color:var(--muted);font-size:16px}
+
+/* headings */
+h2,.tabpanel h2{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.08;letter-spacing:0;color:var(--ink)!important}
+.pbanner h2{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,4vw,40px)!important;color:var(--ink)!important}
+.tabpanel h3,.glance h3{color:var(--ink)}
+.sub,.sg,.eb,.tabpanel .sub,.tabpanel .sg,.tabpanel .eb,.nl .label,.step{font-family:var(--f-cond)!important;font-weight:500;font-size:13.5px;letter-spacing:.14em!important;text-transform:uppercase}
+.tabpanel .sub,.tabpanel .sg,.ag .sub,.art .eb{color:var(--accent)!important}
+
+/* panels: deep navy cards on the starless page */
+.panel{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:12px;padding:32px 34px}
+.tabpanel>.panel{border-top:1px solid var(--line)!important}
+
+/* hero: starry sky, copy on the left, square portrait on the right */
+.panel.hero{position:relative;padding:56px 48px!important;
+  background-color:var(--bg)!important;background-image:
+  radial-gradient(1px 1px at 12% 22%,rgba(234,240,255,.55) 50%,transparent 51%),
+  radial-gradient(1px 1px at 38% 68%,rgba(234,240,255,.35) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 71% 18%,rgba(141,180,255,.6) 50%,transparent 51%),
+  radial-gradient(1px 1px at 86% 54%,rgba(234,240,255,.4) 50%,transparent 51%),
+  radial-gradient(1px 1px at 55% 88%,rgba(141,180,255,.45) 50%,transparent 51%),
+  radial-gradient(1px 1px at 24% 82%,rgba(234,240,255,.3) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 93% 86%,rgba(234,240,255,.35) 50%,transparent 51%),
+  radial-gradient(ellipse 70% 60% at 85% 10%,rgba(60,100,220,.28),transparent 70%)!important;
+  background-size:420px 300px,420px 300px,420px 300px,420px 300px,420px 300px,420px 300px,420px 300px,100% 100%!important;
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:48px;align-items:start}
+.panel.hero .banner{all:unset;display:block;grid-column:1;grid-row:1}
+.panel.hero .banner::before,.panel.hero .banner::after{display:none}
+.panel.hero .tagline{all:unset;display:block;font-family:var(--f-cond);font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.panel.hero .id{display:contents}
+.panel.hero .id>*{grid-column:1}
+.panel.hero .avatar{grid-column:2;grid-row:1 / span 7;align-self:center;width:100%;max-width:440px;justify-self:end;aspect-ratio:1/1;height:auto;border-radius:14px;border:0;margin:0;object-fit:cover;box-shadow:0 0 0 1px var(--line),0 18px 60px rgba(40,80,200,.25)!important}
+.panel.hero .name-row{margin-top:0}
+.panel.hero .name{font-family:var(--f-display);font-weight:400;font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.01em;color:var(--ink)}
+.panel.hero .pron{font-family:var(--f-body);color:var(--muted)}
+.panel.hero .headline{font-family:var(--f-read);font-size:21px;line-height:1.45;color:var(--muted);max-width:62ch;margin-top:18px}
+.panel.hero .loc{font-family:var(--f-body);font-size:14px;color:var(--muted);margin-top:12px}
+.panel.hero .links{margin-top:28px;gap:12px}
+.panel.hero .email{color:var(--muted)}
+.panel.hero .highlights{margin-top:28px;gap:10px 24px}
+.panel.hero .chip{font-family:var(--f-body);font-size:14px;color:var(--muted)!important}
+.highlights .chip::before{background:var(--k)}
+.highlights .chip:nth-child(1){--k:var(--accent)!important}
+.highlights .chip:nth-child(2){--k:var(--gold)!important}
+.highlights .chip:nth-child(3){--k:var(--plum)!important}
+.highlights .chip:nth-child(4){--k:var(--accent)!important}
+.highlights .chip:nth-child(5){--k:var(--gold)!important}
+@media (max-width:860px){
+  .panel.hero{grid-template-columns:minmax(0,1fr);padding:36px 22px!important}
+  .panel.hero .avatar{grid-column:1;grid-row:auto;justify-self:start;max-width:320px;margin:0 0 24px}
+  .panel.hero .banner{grid-row:auto}
+}
+
+/* pill buttons: solid glow blue and outline */
+.btn{font-family:var(--f-body);font-size:15px;font-weight:600;padding:11px 20px;border-radius:999px!important;border:1px solid var(--accent);background:transparent;color:var(--accent)}
+.btn.solid,button.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{background:var(--accent-soft)}
+.btn.solid:hover,button.btn.solid:hover{background:var(--accent);opacity:.9}
+
+/* sticky bar: blurred navy, quiet tabs, pill language switch */
+.tabbar{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:8px}
+.tabs{background:transparent!important;border:0!important;padding:0;gap:2px}
+.tabs a{font-family:var(--f-body);color:var(--muted)!important;font-size:14.5px}
+.tabs a:hover{color:var(--ink)!important;background:transparent!important}
+.tabs a[aria-selected="true"]{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--gold)!important}
+.lang{background:transparent!important;border:1px solid var(--line);border-radius:999px!important;padding:0;overflow:hidden;align-self:center}
+.lang button{font-family:var(--f-body);font-size:13px;font-weight:600;color:var(--muted);border-radius:0!important;min-height:32px;padding:0 12px}
+.lang button[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important;box-shadow:none!important}
+
+/* quotes */
+.quote,.lead-q{font-family:var(--f-display)!important;font-style:italic;font-weight:400;font-size:27px;line-height:1.25;border-left:2px solid var(--accent)!important;padding-left:18px;color:var(--ink)}
+.lead-q{font-size:24px}
+
+/* cards inside panels sit a shade darker, with a thin colored top rule */
+.ag,.art,.pil,.pcard,.app,.proj,.nl,.bk,.glance{background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:10px}
+.ag,.art,.pil,.pcard{border-top:2px solid var(--n)!important}
+.ag{border-top-color:var(--g)!important}.art{border-top-color:var(--g)!important}
+.glance{border-top:2px solid var(--gold)!important}
+.pil h3,.pcard .ph-row h3{font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.12;color:var(--ink)!important}
+.pic svg{stroke:var(--accent)!important}
+
+/* experience and certifications: navy rows, gold dates */
+#p-experience .entry.co,#p-certifications .entry.co{background:var(--bg)!important;border:1px solid var(--line)!important;border-left:2px solid var(--gold)!important;border-radius:10px}
+#p-experience .entry.co .logo,#p-certifications .entry.co .logo{background:var(--tile)!important;color:var(--accent)!important}
+.mono{font-family:var(--f-body);color:var(--gold);font-variant-numeric:tabular-nums}
+.meta{color:var(--muted)}
+.tabpanel .role::before,#p-experience .entry.co .role::before,#p-experience .entry.co .role[style*="--rc"]::before{background:var(--gold)!important}
+.role::after,#p-experience .entry.co .role::after{background:var(--line)!important}
+.tabpanel .status{color:var(--accent)!important}
+.certs li,.alist li{border-top-color:var(--line)!important}
+#p-certifications .certs li>span:first-child::before{background:var(--accent)}
+.count{color:var(--gold)!important}
+.skill{color:var(--ink)!important}
+.skill:not(:last-child)::after{color:var(--line)}
+
+/* writing: book covers keep their depth */
+.cv{box-shadow:0 10px 30px rgba(0,0,0,.45)!important}
+.cover{background:radial-gradient(circle at 50% 35%,#1D3A7A,#0E1F4D 70%)}
+.cover svg{stroke:var(--accent)}
+.cover b span{color:var(--accent)}
+.eds a,.nl a.more,.bk a.more,.proj a.more,.app a.more,.nlink,.pcard a{color:var(--accent)}
+
+/* terms and feedback */
+.okbox{border-left-color:var(--accent)!important}
+#fb-text{font-family:var(--f-body);background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+#fb-text::placeholder{color:var(--muted)}
+.fb-status{color:var(--accent)}
+
+/* footer */
+footer.site{background:var(--foot-bg);border-top:1px solid var(--line);color:var(--muted);font-family:var(--f-body)}
+footer.site strong{color:var(--ink)}
+footer.site a{color:var(--accent)}
+
+/* printing: a clean light page */
+@media print{
+  :root:not(#_){--bg:#fff;--panel:#fff;--ink:#111;--muted:#444;--line:#ccc;--accent:#1f3a68;--accent-ink:#fff;--gold:#7a5a12;--tile:#f2f2f2;color-scheme:light}
+  .panel.hero{background:#fff!important;padding:0!important}
+  .tabbar,.fb-row,#fb-text{display:none!important}
+  .panel,.ag,.art,.pil,.pcard,.app,.proj,.nl,.bk,.glance{box-shadow:none!important}
+  footer.site{background:#fff;color:#444}
+}
+
 </style>
 
 </head>
