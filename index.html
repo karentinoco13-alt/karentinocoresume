@@ -652,7 +652,13 @@ footer.site a{color:var(--accent)}
   :root{--cw:1480px;--gut:max(40px,calc((100% - var(--cw)) / 2))}
   .wrap{max-width:none!important;padding:0 0 0!important;gap:0!important}
   .wrap>.panel.hero{border-radius:0!important;border-width:0 0 1px!important;padding:clamp(56px,7vh,96px) var(--gut)!important;min-height:min(78vh,820px);align-content:center}
-  .panel.hero .avatar{max-width:min(500px,100%)}
+  .panel.hero .avatar{max-width:min(540px,100%)}
+  .panel.hero .name{font-size:clamp(56px,5.2vw,104px)}
+  .panel.hero .headline{font-size:clamp(20px,1.35vw,26px);max-width:40ch}
+  .panel.hero .loc,.panel.hero .email{font-size:clamp(14px,.85vw,16px)}
+  .panel.hero .highlights{display:flex!important;flex-direction:column;gap:12px!important}
+  .panel.hero .chip{font-size:clamp(14px,.9vw,17px)!important}
+  .panel.hero .tagline{font-size:clamp(14px,.8vw,16px)}
   .wrap>.tabbar{margin:0!important;padding-left:var(--gut)!important;padding-right:var(--gut)!important}
   .tabpanel{gap:0!important}
   .tabpanel>.panel{border-radius:0!important;border-width:0 0 1px!important;padding:64px var(--gut)!important}
