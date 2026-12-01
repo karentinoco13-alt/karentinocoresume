@@ -671,8 +671,11 @@ footer.site a{color:var(--accent)}
   .about-grid p{max-width:78ch}
 }
 @media screen and (min-width:700px) and (max-width:899px){
-  .wrap>.panel.hero{min-height:0}
-  .panel.hero .avatar{max-width:340px}
+  .wrap>.panel.hero{min-height:0;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;column-gap:36px;padding-top:48px!important;padding-bottom:48px!important}
+  .panel.hero .avatar{grid-column:2;grid-row:1 / span 7;justify-self:end;align-self:center;max-width:100%;margin:0}
+  .panel.hero .banner{grid-row:1}
+  .panel.hero .name{font-size:52px}
+  .panel.hero .headline{font-size:19px}
 }
 </style>
 
