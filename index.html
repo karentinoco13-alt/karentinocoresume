@@ -649,7 +649,7 @@ footer.site a{color:var(--accent)}
 
 /* ===== full width bands on larger screens, like The Human Element page ===== */
 @media screen and (min-width:900px){
-  :root{--cw:1480px;--gut:max(40px,calc((100% - var(--cw)) / 2))}
+  :root{--cw:clamp(1480px,68vw,1720px);--gut:max(40px,calc((100% - var(--cw)) / 2))}
   .wrap{max-width:none!important;padding:0 0 0!important;gap:0!important}
   .wrap>.panel.hero{border-radius:0!important;border-width:0 0 1px!important;padding:clamp(56px,7vh,96px) var(--gut)!important;min-height:min(78vh,820px);align-content:center}
   .panel.hero .avatar{max-width:min(540px,100%)}
