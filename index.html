@@ -693,8 +693,8 @@ footer.site a{color:var(--accent)}
       <p class="meta loc">Flexible location · English &amp; Spanish</p>
       <div class="links">
         <a class="btn solid" href="https://www.linkedin.com/in/tinocokt/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://karentinoco13-alt.github.io/karentinocoresume/files/Karen-Tinoco-Resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a>
-        <a class="btn" href="https://karentinoco13-alt.github.io/karentinocoresume/files/Karen-Tinoco-Resume.docx" target="_blank" rel="noopener">Word</a>
+        <a class="btn" data-resume="pdf" href="https://karentinoco13-alt.github.io/karentinocoresume/files/Karen-Tinoco-Resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a>
+        <a class="btn" data-resume="docx" href="https://karentinoco13-alt.github.io/karentinocoresume/files/Karen-Tinoco-Resume.docx" target="_blank" rel="noopener">Word</a>
         <span class="email" data-noi18n>karentinoco13@icloud.com</span>
       </div>
       <div class="highlights">
@@ -1224,6 +1224,12 @@ footer.site a{color:var(--accent)}
     ph.forEach(function(p){p.e.setAttribute('placeholder',t(p.o))});
     [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
     var st=document.getElementById('fb-status'); if(st) st.textContent='';
+    /* resume downloads follow the page language */
+    [].forEach.call(document.querySelectorAll('a[data-resume]'),function(a){
+      var sfx=l==='es'?'-ES':l==='pt'?'-PT':'';
+      a.href='https://karentinoco13-alt.github.io/karentinocoresume/files/Karen-Tinoco-Resume'+sfx+'.'+a.dataset.resume;
+      a.hreflang=l==='es'?'es':l==='pt'?'pt-BR':'en';
+    });
   }
   [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
   var nl=(navigator.language||'en').slice(0,2); if(nl==='es'||nl==='pt') apply(nl);
