@@ -646,6 +646,38 @@ footer.site a{color:var(--accent)}
 .fb-thanks:focus{outline:none}
 .fb-ty{font-family:var(--f-display);font-size:30px;line-height:1.1;margin:0 0 6px;color:var(--ink)}
 @media print{#fb-form,.fb-thanks{display:none!important}}
+
+/* ===== full width bands on larger screens, like The Human Element page ===== */
+@media screen and (min-width:700px){
+  :root{--cw:clamp(1480px,68vw,1720px);--gut:max(56px,calc((100% - var(--cw)) / 2))}
+  .wrap{max-width:none!important;padding:0 0 0!important;gap:0!important}
+  .wrap>.panel.hero{border-radius:0!important;border-width:0 0 1px!important;padding:clamp(56px,7vh,96px) var(--gut)!important;min-height:min(78vh,820px);align-content:center}
+  .panel.hero .avatar{max-width:min(clamp(380px,32vw,560px),100%)}
+  .panel.hero .name{font-size:clamp(56px,5.2vw,104px)}
+  .panel.hero .headline{font-size:clamp(20px,1.35vw,26px);max-width:40ch}
+  .panel.hero .loc,.panel.hero .email{font-size:clamp(14px,.85vw,16px)}
+  .panel.hero .highlights{display:flex!important;flex-direction:column;gap:12px!important}
+  .panel.hero .chip{font-size:clamp(14px,.9vw,17px)!important}
+  .panel.hero .tagline{font-size:clamp(14px,.8vw,16px)}
+  .wrap>.tabbar{margin:0!important;padding-left:var(--gut)!important;padding-right:var(--gut)!important}
+  .tabpanel{gap:0!important}
+  .tabpanel>.panel{border-radius:0!important;border-width:0 0 1px!important;padding:64px var(--gut)!important}
+  .tabpanel>.panel:nth-of-type(even){background:var(--bg)!important}
+  footer.site{padding-left:var(--gut)!important;padding-right:var(--gut)!important}
+  footer.site p{max-width:none!important}
+}
+@media screen and (min-width:900px){
+  .about-grid{grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:56px}
+  .about-grid p{max-width:none;font-size:clamp(16px,1vw,19px);line-height:1.65}
+  .about-grid blockquote{max-width:none}
+}
+@media screen and (min-width:700px) and (max-width:899px){
+  .wrap>.panel.hero{min-height:0;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;column-gap:36px;padding-top:48px!important;padding-bottom:48px!important}
+  .panel.hero .avatar{grid-column:2;grid-row:1 / span 7;justify-self:end;align-self:center;max-width:100%;margin:0}
+  .panel.hero .banner{grid-row:1}
+  .panel.hero .name{font-size:52px}
+  .panel.hero .headline{font-size:19px}
+}
 </style>
 
 </head>
