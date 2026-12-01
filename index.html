@@ -668,7 +668,8 @@ footer.site a{color:var(--accent)}
 }
 @media screen and (min-width:900px){
   .about-grid{grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:56px}
-  .about-grid p{max-width:78ch}
+  .about-grid p{max-width:none;font-size:clamp(16px,1vw,19px);line-height:1.65}
+  .about-grid blockquote{max-width:none}
 }
 @media screen and (min-width:700px) and (max-width:899px){
   .wrap>.panel.hero{min-height:0;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;column-gap:36px;padding-top:48px!important;padding-bottom:48px!important}
