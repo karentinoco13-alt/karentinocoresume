@@ -691,6 +691,26 @@ footer.site a{color:var(--accent)}
 .feat .fside h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
 .feat .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
 @media (max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}}
+
+/* writing: newsletter cards (own grid, so the featured project styles no longer reach them) */
+.nls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:8px}
+.nls .nl{background:var(--bg)!important;border:1px solid var(--line)!important;border-top:3px solid var(--gold)!important;border-radius:10px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;overflow:visible;transition:border-color .2s,transform .2s}
+.nls .nl:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))!important;border-top-color:var(--gold)!important;transform:translateY(-2px)}
+.nl-top{display:flex;align-items:center;gap:14px}
+.nl-ic{width:48px;height:48px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,#1D3A7A,#0E1F4D);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.nl-ic svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nl-tag{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nls .nl .label{padding:0;border:0;color:var(--accent);font-family:var(--f-cond)!important;font-size:12.5px;letter-spacing:.16em!important;text-transform:uppercase}
+.nls .nl .meta{margin:0;color:var(--gold);font-family:var(--f-body);font-size:14px}
+.nls .nl h3{font-family:var(--f-display);font-weight:400;font-size:27px;line-height:1.12;color:var(--ink);margin:2px 0 0}
+.nls .nl>p{margin:0;font-family:var(--f-read);font-size:17px;line-height:1.55;color:var(--muted)}
+.nls .nl a.more{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--accent);font-family:var(--f-body);font-weight:600;font-size:15px;text-decoration:none}
+.nls .nl a.more:hover{text-decoration:underline}
+/* books match: gold rule and the same title face */
+.bks .bk{border-top:3px solid var(--gold)!important;padding:20px}
+.bks .bk h3{font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.15;color:var(--ink)}
+@media (max-width:1000px){.nls{grid-template-columns:minmax(0,1fr)}.nls .nl h3{font-size:25px}}
+@media print{.nls{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nls .nl{padding:10px;transform:none}.nl-ic{display:none}.nls .nl h3{font-size:16px}.nls .nl>p{font-size:12px}}
 </style>
 
 </head>
@@ -942,33 +962,24 @@ footer.site a{color:var(--accent)}
   <section class="panel" aria-labelledby="h-feat">
     <h2 id="h-feat">Newsletters &amp; books</h2>
     <h3 class="sub" style="margin-top:0">Newsletters</h3>
-    <div class="feat">
+    <div class="nls">
       <article class="nl">
-        <div class="label">Newsletter</div>
-        <div class="cover"><div>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></svg>
-          <b>The Workplace <span>Law Side</span></b></div></div>
-        <div class="body"><h3 data-noi18n>The Workplace, Law Side</h3><p class="meta">Published monthly</p>
-          <p>Employment law made simple for HR people, companies, employees and anybody that must care, because it does affect them.</p>
-          <a class="more" href="https://www.linkedin.com/newsletters/the-workplace-law-side-7505437078978199552/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></div>
+        <div class="nl-top"><span class="nl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></svg></span><div class="nl-tag"><span class="label">Newsletter</span><p class="meta">Published monthly</p></div></div>
+        <h3 data-noi18n>The Workplace, Law Side</h3>
+        <p>Employment law made simple for HR people, companies, employees and anybody that must care, because it does affect them.</p>
+        <a class="more" href="https://www.linkedin.com/newsletters/the-workplace-law-side-7505437078978199552/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a>
       </article>
       <article class="nl">
-        <div class="label">Newsletter</div>
-        <div class="cover"><div>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
-          <b>AI Advancement <span>Hardware Side</span></b></div></div>
-        <div class="body"><h3 data-noi18n>AI Advancement, Hardware Side</h3><p class="meta">Published monthly</p>
-          <p>AI hardware news in plain language, with the marketing stripped out. Does it move AI forward, or not?</p>
-          <a class="more" href="https://www.linkedin.com/newsletters/ai-advancement-hardware-side-7490547465633370112/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></div>
+        <div class="nl-top"><span class="nl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><div class="nl-tag"><span class="label">Newsletter</span><p class="meta">Published monthly</p></div></div>
+        <h3 data-noi18n>AI Advancement, Hardware Side</h3>
+        <p>AI hardware news in plain language, with the marketing stripped out. Does it move AI forward, or not?</p>
+        <a class="more" href="https://www.linkedin.com/newsletters/ai-advancement-hardware-side-7490547465633370112/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a>
       </article>
       <article class="nl">
-        <div class="label">Newsletter</div>
-        <div class="cover"><div>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M4 7h16M4 7l-2 6a3 3 0 0 0 4 0L4 7M20 7l-2 6a3 3 0 0 0 4 0l-2-6"/></svg>
-          <b>AI Governance <span>Human Side</span></b></div></div>
-        <div class="body"><h3 data-noi18n>AI Governance, Human Side</h3><p class="meta">Published monthly</p>
-          <p>AI governance and employment law, made plain for people leaders.</p>
-          <a class="more" href="https://www.linkedin.com/newsletters/ai-governance-human-side-7485049115987316736/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></div>
+        <div class="nl-top"><span class="nl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M4 7h16M4 7l-2 6a3 3 0 0 0 4 0L4 7M20 7l-2 6a3 3 0 0 0 4 0l-2-6"/></svg></span><div class="nl-tag"><span class="label">Newsletter</span><p class="meta">Published monthly</p></div></div>
+        <h3 data-noi18n>AI Governance, Human Side</h3>
+        <p>AI governance and employment law, made plain for people leaders.</p>
+        <a class="more" href="https://www.linkedin.com/newsletters/ai-governance-human-side-7485049115987316736/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a>
       </article>
     </div>
     <h3 class="sub">Books <span class="count">4</span></h3>
