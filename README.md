@@ -2,7 +2,7 @@
 
 An interactive résumé web app: experience, projects, writing and certifications, in English, Spanish and Portuguese.
 
-**Live site:** https://karentinoco13-alt.github.io/karentinocoresume/
+**Live site:** https://karentinoco.com/
 
 It is a single `index.html` file with no build step and no cookies. Visits are counted with GoatCounter, a cookie-free counter that collects no personal data.
 

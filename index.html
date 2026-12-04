@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Résumé web app by Karen Tinoco · https://karentinoco13-alt.github.io/karentinocoresume/
+  Résumé web app by Karen Tinoco · https://karentinoco.com/
   © 2026 Karen Tinoco. All rights reserved.
 -->
 <html lang="en">
@@ -728,8 +728,8 @@ footer.site a{color:var(--accent)}
       <p class="meta loc">Flexible location · English &amp; Spanish</p>
       <div class="links">
         <a class="btn solid" href="https://www.linkedin.com/in/tinocokt/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" data-resume="pdf" href="https://karentinoco13-alt.github.io/karentinocoresume/files/Karen-Tinoco-Resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a>
-        <a class="btn" data-resume="docx" href="https://karentinoco13-alt.github.io/karentinocoresume/files/Karen-Tinoco-Resume.docx" target="_blank" rel="noopener">Word</a>
+        <a class="btn" data-resume="pdf" href="files/Karen-Tinoco-Resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a>
+        <a class="btn" data-resume="docx" href="files/Karen-Tinoco-Resume.docx" target="_blank" rel="noopener">Word</a>
         <span class="email" data-noi18n>karentinoco13@icloud.com</span>
       </div>
       <div class="highlights">
@@ -1282,7 +1282,7 @@ footer.site a{color:var(--accent)}
     /* resume downloads follow the page language */
     [].forEach.call(document.querySelectorAll('a[data-resume]'),function(a){
       var sfx=l==='es'?'-ES':l==='pt'?'-PT':'';
-      a.href='https://karentinoco13-alt.github.io/karentinocoresume/files/Karen-Tinoco-Resume'+sfx+'.'+a.dataset.resume;
+      a.href='files/Karen-Tinoco-Resume'+sfx+'.'+a.dataset.resume;
       a.hreflang=l==='es'?'es':l==='pt'?'pt-BR':'en';
     });
   }
@@ -1310,11 +1310,12 @@ footer.site a{color:var(--accent)}
 })();
 </script>
 <!-- Visit counter (GoatCounter, cookie-free). Visits from any site other than
-     karentinoco13-alt.github.io are recorded under that site's address, so copies show up too. -->
+     karentinoco.com (or its old GitHub address) are recorded under that site's address, so copies show up too. -->
 <script>
 window.goatcounter = {
   path: function (p) {
-    return location.host === 'karentinoco13-alt.github.io' ? p : location.host + p;
+    var home = ['karentinoco.com', 'www.karentinoco.com', 'karentinoco13-alt.github.io'];
+    return home.indexOf(location.host) !== -1 ? p : location.host + p;
   }
 };
 </script>
