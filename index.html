@@ -951,7 +951,7 @@ footer.site a{color:var(--accent)}
           <li>Companies connect their own storage and see their managers’ growth live; their data never reaches me.</li>
           <li>Also delivered as training-platform packages (SCORM and cmi5).</li>
         </ul>
-        <div class="acts"><span class="tag">Leadership · I-O Psychology</span><a class="btn" href="https://leadershipflightsim.org" target="_blank" rel="noopener">Visit the site ↗</a></div>
+        <div class="acts"><span class="tag">Leadership · I-O Psychology</span><a class="btn" href="https://leadershipflightsim.org" data-href-es="https://leadershipflightsim.org/es/" target="_blank" rel="noopener">Visit the site ↗</a></div>
         <p class="mono">Invite-only pilot for companies · © 2026 Karen Tinoco. All rights reserved. Use by license only.</p>
       </div>
     </article>
@@ -1303,6 +1303,12 @@ footer.site a{color:var(--accent)}
     ph.forEach(function(p){p.e.setAttribute('placeholder',t(p.o))});
     [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
     var st=document.getElementById('fb-status'); if(st) st.textContent='';
+    /* links with a version in the page language (data-href-es, data-href-pt) */
+    [].forEach.call(document.querySelectorAll('a[data-href-es],a[data-href-pt]'),function(a){
+      if(!a.dataset.hrefEn) a.dataset.hrefEn=a.getAttribute('href');
+      a.href=(l==='es'&&a.dataset.hrefEs)||(l==='pt'&&a.dataset.hrefPt)||a.dataset.hrefEn;
+      a.hreflang=(l==='es'&&a.dataset.hrefEs)?'es':(l==='pt'&&a.dataset.hrefPt)?'pt-BR':'en';
+    });
     /* resume downloads follow the page language */
     [].forEach.call(document.querySelectorAll('a[data-resume]'),function(a){
       var sfx=l==='es'?'-ES':l==='pt'?'-PT':'';
