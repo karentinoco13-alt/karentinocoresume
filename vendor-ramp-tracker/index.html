@@ -1,0 +1,1995 @@
+<!doctype html>
+<!--
+  Vendor Ramp Tracker
+  Copyright (c) 2026 Karen Tinoco (https://www.thehumanelement.live). All rights reserved.
+  Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A 90-day vendor proficiency console that shows, in plain language, where the vendor's leaders should focus, what support the team needs from the client under the agreement, and when it is ready.">
+<meta name="author" content="Karen Tinoco">
+<meta name="copyright" content="© 2026 Karen Tinoco. PolyForm Noncommercial 1.0.0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vendor Ramp Tracker">
+<meta property="og:description" content="A 90-day proficiency console for vendor partnerships: guided metric setup, 30/60/90 scoring, and a team-level partnership plan you share with the vendor's leaders.">
+<meta property="og:image" content="https://karentinoco.com/vendor-ramp-tracker/og-image.png">
+<meta property="og:url" content="https://karentinoco.com/vendor-ramp-tracker/">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="app-fingerprint" content="ktn-vendor-ramp-tracker-4bae6122">
+</head>
+<body>
+<title>Vendor Ramp Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky toolbar, then one working column; program view = summary band → scorecard + chart → checkpoints → log/entries */
+:root {
+  --bg: #f3f6f7; --surface: #ffffff; --sunk: #e9eef0; --ink: #14232b; --muted: #5a6a73; --line: #d8e0e4;
+  --accent: #0f6b7d; --accent-soft: #d9edf1; --accent-ink: #ffffff;
+  --good: #1d7f47; --good-soft: #dcf1e4; --warn: #9a6512; --warn-soft: #f7ead2; --bad: #b8372a; --bad-soft: #f8dfdb;
+  --band: rgba(15, 107, 125, 0.06);
+  --page: #eef2f5; --navy: #0f2740;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r: 10px;
+  --c-quality: #7c3aed; --c-speed: #0284c7; --c-cx: #db2777; --c-productivity: #d97706; --c-compliance: #0d9488; --c-revenue: #16a34a; --c-custom: #64748b; --p1: #0ea5e9; --p2: #7c3aed; --p3: #ea580c;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1518; --surface: #142024; --sunk: #0f1a1d; --ink: #e2eaed; --muted: #92a4ac; --line: #25353b;
+  --accent: #52b6c7; --accent-soft: #163a42; --accent-ink: #061316;
+  --good: #57c98a; --good-soft: #143425; --warn: #e3ac52; --warn-soft: #3a2c12; --bad: #f07a6b; --bad-soft: #42201b;
+  --band: rgba(82, 182, 199, 0.07); --page: #0a1114; --navy: #0c1f33; --c-quality: #a78bfa; --c-speed: #38bdf8; --c-cx: #f472b6; --c-productivity: #fbbf24; --c-compliance: #2dd4bf; --c-revenue: #4ade80; --c-custom: #94a3b8; --p1: #38bdf8; --p2: #a78bfa; --p3: #fb923c; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0d1518; --surface: #142024; --sunk: #0f1a1d; --ink: #e2eaed; --muted: #92a4ac; --line: #25353b;
+  --accent: #52b6c7; --accent-soft: #163a42; --accent-ink: #061316;
+  --good: #57c98a; --good-soft: #143425; --warn: #e3ac52; --warn-soft: #3a2c12; --bad: #f07a6b; --bad-soft: #42201b;
+  --band: rgba(82, 182, 199, 0.07); --page: #0a1114; --navy: #0c1f33; --c-quality: #a78bfa; --c-speed: #38bdf8; --c-cx: #f472b6; --c-productivity: #fbbf24; --c-compliance: #2dd4bf; --c-revenue: #4ade80; --c-custom: #94a3b8; --p1: #38bdf8; --p2: #a78bfa; --p3: #fb923c; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+a { color: var(--accent); }
+/* hero + console frame, after the portfolio layout */
+.hero { color: #fff; background:
+  radial-gradient(55% 75% at 88% 8%, rgba(124, 58, 237, 0.42), transparent 62%),
+  radial-gradient(45% 65% at 100% 85%, rgba(219, 39, 119, 0.30), transparent 62%),
+  radial-gradient(40% 60% at 55% 105%, rgba(14, 165, 233, 0.30), transparent 62%),
+  var(--navy); }
+.grad { background: linear-gradient(90deg, #38bdf8, #a78bfa 50%, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-phases { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.hp { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 600; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; }
+.hp::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--hc); box-shadow: 0 0 10px var(--hc); }
+.hp.h1 { --hc: #38bdf8; } .hp.h2 { --hc: #a78bfa; } .hp.h3 { --hc: #fb923c; }
+.console::before { content: ""; display: block; height: 5px; background: linear-gradient(90deg, var(--p1), var(--p2) 50%, var(--p3)); }
+/* area + phase color system */
+.a-quality { --ac: var(--c-quality); } .a-speed { --ac: var(--c-speed); } .a-cx { --ac: var(--c-cx); } .a-productivity { --ac: var(--c-productivity); }
+.a-compliance { --ac: var(--c-compliance); } .a-revenue { --ac: var(--c-revenue); } .a-custom { --ac: var(--c-custom); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ac, var(--accent)); margin-right: 7px; vertical-align: 1px; flex: none; }
+.area { display: inline-flex; align-items: center; }
+.plan-t tr[class^="a-"] td:first-child { box-shadow: inset 4px 0 0 var(--ac); padding-left: 14px; }
+.choice.fchoice { border-left: 5px solid var(--ac); }
+.choice.fchoice:hover { border-color: var(--ac); }
+.choice.fchoice[aria-pressed=true] { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 16%, var(--surface)); }
+.tl-seg.p1 { --pc: var(--p1); } .tl-seg.p2 { --pc: var(--p2); } .tl-seg.p3 { --pc: var(--p3); }
+.cp.p1 { --pc: var(--p1); } .cp.p2 { --pc: var(--p2); } .cp.p3 { --pc: var(--p3); }
+.cp { border-top: 4px solid var(--pc); }
+.cp .eyebrow { color: var(--pc); }
+.flow li.fl1 { --fc: var(--p1); } .flow li.fl2 { --fc: var(--p2); } .flow li.fl3 { --fc: var(--c-cx); } .flow li.fl4 { --fc: var(--p3); } .flow li.fl5 { --fc: var(--c-revenue); }
+.flow li { border-top: 4px solid var(--fc); }
+.flow li .flow-n { color: var(--fc); }
+.docs-grid > div { border-left: 4px solid var(--dc); padding-left: 14px; }
+.docs-grid > div:nth-child(1) { --dc: var(--p1); } .docs-grid > div:nth-child(2) { --dc: var(--p2); } .docs-grid > div:nth-child(3) { --dc: var(--c-cx); }
+.hero-in, .docs-in { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.hero-in { padding-block: 64px 120px; }
+.hero-eyebrow { color: #8fc3ee; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; }
+.hero-title { font-family: var(--f-display); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1.02; margin: 14px 0 18px; color: #fff; letter-spacing: -0.02em; }
+.hero-lede { color: #c9d6e3; font-size: clamp(1.05rem, 2.2vw, 1.3rem); max-width: 62ch; line-height: 1.6; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.hbtn { font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; padding: 13px 26px; border-radius: 10px; text-decoration: none; }
+.hbtn.solid { background: #fff; color: var(--navy); }
+.hbtn.line { border: 1.5px solid #5d7896; color: #fff; }
+.hbtn:hover { filter: brightness(1.08); }
+.console-wrap { max-width: 1212px; margin: -84px auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); scroll-margin-top: 16px; }
+.console { background: var(--bg); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(8, 24, 40, 0.18); border: 1px solid var(--line); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+.pill.good { color: var(--good); background: var(--good-soft); }
+.pill.warn { color: var(--warn); background: var(--warn-soft); }
+.pill.bad { color: var(--bad); background: var(--bad-soft); }
+.pill.none { color: var(--muted); background: var(--sunk); }
+.plan-t td { vertical-align: top; }
+.plan-t td:first-child { min-width: 200px; }
+.pms { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.pm { font-size: 0.76rem; font-family: var(--f-mono); padding: 1px 7px; border-radius: 5px; background: var(--sunk); }
+.pm.bad { color: var(--bad); background: var(--bad-soft); }
+.pm.warn { color: var(--warn); background: var(--warn-soft); }
+.pm.good { color: var(--good); background: var(--good-soft); }
+.strengths { margin-top: 12px; font-size: 0.9rem; color: var(--muted); }
+.strengths b { color: var(--good); }
+.alert { border: 1.5px solid var(--bad); background: var(--bad-soft); border-radius: 10px; padding: 12px 16px; display: grid; gap: 3px; }
+.alert.warn { border-color: var(--warn); background: var(--warn-soft); }
+.alert b.h { color: var(--bad); }
+.alert.warn b.h { color: var(--warn); }
+.alert p { font-size: 0.9rem; }
+.player { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.player input[type=range] { flex: 1; min-width: 160px; accent-color: var(--accent); }
+.docs { padding-block: 56px 48px; }
+.copyright { text-align: center; color: var(--muted); font-size: 12px; padding: 8px 16px 24px; margin: 0; }
+.modal-back { position: fixed; inset: 0; z-index: 30; background: rgba(8, 18, 30, 0.55); display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.modal-back[hidden] { display: none; }
+.modal { background: var(--surface); color: var(--ink); border-radius: 14px; width: min(760px, 100%); max-height: 100%; overflow-y: auto; padding: clamp(20px, 4vw, 36px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); outline: none; }
+.modal::before { content: ""; display: block; height: 5px; margin: calc(-1 * clamp(20px, 4vw, 36px)) calc(-1 * clamp(20px, 4vw, 36px)) clamp(18px, 3vw, 28px); background: linear-gradient(90deg, var(--p1), var(--p2) 50%, var(--p3)); border-radius: 14px 14px 0 0; }
+.modal h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin-bottom: 16px; }
+.modal h2 { font-size: 1.15rem; margin: 22px 0 6px; }
+.modal p { line-height: 1.6; max-width: 66ch; }
+.pm-lead { background: var(--good-soft); border-radius: 10px; padding: 14px 18px; font-size: 1.02rem; line-height: 1.55; }
+.pm-lead.shared { background: var(--warn-soft); }
+.pm-now { background: var(--accent-soft); border-radius: 10px; padding: 12px 18px; margin-top: 10px; line-height: 1.55; }
+.pm-switch { margin-top: 22px; font-size: 0.9rem; }
+.tc { margin: 6px 0 0; padding-left: 22px; }
+.tc li::marker { font-family: var(--f-display); font-weight: 700; color: var(--p2); }
+.tc h2 { margin-top: 18px; }
+.pm-step { color: var(--bad); margin: -6px 0 10px; }
+.pm-warn { background: var(--bad-soft); border: 1.5px solid var(--bad); border-radius: 10px; padding: 14px 18px; line-height: 1.55; }
+.modal .pm-warn + p { margin-top: 12px; }
+.ack { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--sunk); line-height: 1.5; cursor: pointer; }
+.ack input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--bad); }
+.pm-foot { flex-wrap: wrap; gap: 10px; }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.fb { display: grid; gap: 14px; margin: 14px 0; }
+.fb textarea { font-family: var(--f-body); font-size: 14px; }
+.fb-l { font-weight: 500; font-size: 0.9rem; display: block; margin-bottom: 6px; }
+.fb-rate { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fb-n { width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 700; cursor: pointer; }
+.fb-n.r1 { --rc: var(--c-cx); } .fb-n.r2 { --rc: var(--p3); } .fb-n.r3 { --rc: var(--c-productivity); } .fb-n.r4 { --rc: var(--p1); } .fb-n.r5 { --rc: var(--c-revenue); }
+.fb-n:hover { border-color: var(--rc); }
+.fb-n[aria-pressed=true] { background: var(--rc); border-color: var(--rc); color: #fff; }
+.fb-scale { font-size: 0.8rem; margin-left: 6px; }
+.disclaimer { background: var(--warn-soft); border-radius: 10px; padding: 12px 16px; font-size: 0.9rem; line-height: 1.55; }
+.foot-links a { color: var(--accent); }
+.pm-foot { display: flex; justify-content: flex-end; margin-top: 22px; }
+.btn.navy { background: var(--navy); border-color: var(--navy); color: #fff; padding: 9px 20px; font-weight: 600; }
+.priv-intro { font-size: 1.05rem; font-weight: 500; }
+.priv-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 20px; margin: 6px 0; }
+.priv-list dt { font-weight: 600; }
+.priv-list dd { margin: 0; color: var(--muted); }
+@media (max-width: 600px) { .priv-list { grid-template-columns: minmax(0, 1fr); gap: 2px; } .priv-list dd { margin-bottom: 10px; } }
+.foot { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 0.85rem; }
+.foot .docs-in { display: grid; gap: 6px; }
+.docs-h { font-size: clamp(1.5rem, 3.5vw, 2.2rem); margin: 6px 0 22px; }
+.docs-p { max-width: 70ch; color: var(--muted); margin-top: 6px; }
+.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; counter-reset: f; }
+.flow li { counter-increment: f; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 6px; align-content: start; }
+.flow-n { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.flow span { color: var(--muted); font-size: 0.9rem; }
+.docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 28px; }
+.docs-grid h3 { margin-bottom: 6px; }
+.docs-grid p { color: var(--muted); font-size: 0.92rem; }
+.vw { margin-top: 36px; border: 1px solid var(--line); border-left: 4px solid var(--p2); border-radius: 12px; padding: 20px 22px; display: grid; gap: 12px; scroll-margin-top: 16px; }
+.vw > p { max-width: 75ch; }
+.vw-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.vw-cols ul { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: 0.92rem; }
+.vw-do b { color: var(--good); } .vw-dont b { color: var(--bad); }
+.vw-law { color: var(--muted); font-size: 0.88rem; }
+.vw-note { font-size: 0.85rem; color: var(--muted); margin-top: 10px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; } h3 { font-size: 1rem; }
+p { margin: 0; }
+.num, td.n, .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar-in, .wrap { padding-left: clamp(14px, 2.4vw, 24px); padding-right: clamp(14px, 2.4vw, 24px); }
+.bar-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-block: 12px; }
+.brand { font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+.bar .tabs { margin-right: auto; }
+.brand svg { flex: none; }
+.wrap { padding-block: 20px 28px; display: grid; gap: 18px; }
+
+button, select, input, textarea { font: inherit; color: inherit; }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 7px 13px; border-radius: 8px; cursor: pointer; font-weight: 500; white-space: nowrap; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.danger { color: var(--bad); }
+.btn.danger.armed { background: var(--bad); color: var(--surface); border-color: var(--bad); }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type=text], input[type=number], input[type=date], select, textarea {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 0; width: 100%; }
+textarea { font-family: var(--f-mono); font-size: 12px; }
+label.f { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 500; }
+label.f span { color: var(--muted); }
+.tabs { display: flex; gap: 4px; background: var(--sunk); padding: 3px; border-radius: 9px; }
+.tabs button { border: 0; background: transparent; padding: 5px 12px; border-radius: 7px; cursor: pointer; color: var(--muted); font-weight: 500; }
+.tabs button[aria-pressed=true] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+#progSel { width: auto; max-width: 260px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; }
+.card > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+.notice { padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.notice.warn { background: var(--warn-soft); }
+
+/* summary band */
+.summary { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 800px) { .summary { grid-template-columns: minmax(0, 1fr); } }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+.timeline { margin-top: 18px; }
+.tl-track { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; height: 30px; }
+.tl-seg { background: var(--sunk); border-radius: 5px; display: flex; align-items: center; padding: 0 8px; font-size: 0.75rem; color: var(--muted); font-weight: 600; overflow: hidden; white-space: nowrap; }
+.tl-seg.done { background: color-mix(in srgb, var(--pc, var(--accent)) 22%, var(--surface)); color: var(--ink); }
+.tl-seg.now { background: var(--pc, var(--accent)); color: #fff; }
+.tl-marker { position: absolute; top: -5px; bottom: -5px; width: 3px; background: var(--ink); border-radius: 2px; }
+.tl-axis { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 0.72rem; color: var(--muted); margin-top: 4px; font-family: var(--f-mono); }
+.tl-axis span { text-align: right; }
+.scorebox { display: grid; gap: 10px; }
+.bignum { font-family: var(--f-display); font-size: 2.8rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.checkpoints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cp { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 2px; }
+.cp .v { font-family: var(--f-mono); font-size: 1.05rem; font-weight: 500; }
+
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.chip.good { color: var(--good); background: var(--good-soft); }
+.chip.warn { color: var(--warn); background: var(--warn-soft); }
+.chip.bad { color: var(--bad); background: var(--bad-soft); }
+.chip.none { color: var(--muted); background: var(--sunk); }
+
+.tbl-wrap { overflow-x: auto; margin: 0 -4px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.sel td { background: var(--accent-soft); }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--band); }
+.mname { font-weight: 600; }
+.dir { font-size: 0.75rem; color: var(--muted); }
+.heat td.cell { text-align: center; font-family: var(--f-mono); font-size: 0.82rem; }
+.cell.good { background: var(--good-soft); color: var(--good); }
+.cell.warn { background: var(--warn-soft); color: var(--warn); }
+.cell.bad { background: var(--bad-soft); color: var(--bad); }
+.cell.none { color: var(--muted); }
+
+.chart svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+
+.logform { display: grid; gap: 12px; }
+.loggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.row > * { min-width: 0; }
+
+/* wizard */
+.wz { max-width: 860px; width: 100%; margin: 0 auto; display: grid; gap: 18px; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.steps li { counter-increment: s; font-size: 0.8rem; color: var(--muted); padding: 4px 10px 4px 6px; border-radius: 99px; background: var(--sunk); display: flex; gap: 6px; align-items: center; }
+.steps li::before { content: counter(s); width: 18px; height: 18px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; }
+.steps li.on { background: linear-gradient(90deg, var(--p1), var(--p2)); color: #fff; }
+.steps li.on::before { color: var(--p2); }
+.steps li.done { color: var(--ink); }
+.q { font-family: var(--f-display); font-size: 1.45rem; font-weight: 700; }
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.choice { text-align: left; border: 1.5px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 14px; cursor: pointer; display: grid; gap: 3px; }
+.choice:hover { border-color: var(--accent); }
+.choice[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
+.choice b { font-weight: 600; }
+.choice small { color: var(--muted); font-size: 0.82rem; }
+.mlist { display: grid; gap: 6px; }
+.mopt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: var(--surface); }
+.mopt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.tag { font-size: 0.7rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); padding: 0 6px; border-radius: 99px; white-space: nowrap; }
+.goalrow { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 1.5fr); gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.goalrow.head { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.ramp-prev { font-family: var(--f-mono); font-size: 0.78rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .goalrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .goalrow.head { display: none; }
+  .goalrow .gname { grid-column: 1 / -1; }
+  .goalrow .ramp-prev { grid-column: 1 / -1; }
+}
+.wz-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.err { color: var(--bad); font-size: 0.88rem; }
+.review dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; margin: 0; }
+.review dt { color: var(--muted); }
+.review dd { margin: 0; }
+
+/* guide */
+.guide { display: grid; gap: 18px; }
+.guide ol, .guide ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.guide p + p { margin-top: 8px; }
+pre.code { background: var(--sunk); border-radius: 8px; padding: 12px; overflow-x: auto; font-family: var(--f-mono); font-size: 12.5px; margin: 8px 0 0; }
+code { font-family: var(--f-mono); font-size: 0.86em; background: var(--sunk); padding: 1px 5px; border-radius: 4px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 8px; font-size: 0.9rem; z-index: 20; }
+.empty { text-align: center; padding: 40px 16px; display: grid; gap: 12px; justify-items: center; }
+@media (prefers-reduced-motion: no-preference) { .tl-seg, .choice, .mopt { transition: background .15s, border-color .15s; } }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.lang button { border: 0; background: var(--surface); padding: 5px 11px; font-weight: 700; font-size: 0.82rem; cursor: pointer; color: var(--muted); }
+.lang button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+
+/* color pass: phases, tinted headers, verdict, Do/Don't */
+.ph1 { --phc: var(--p1); } .ph2 { --phc: var(--p2); } .ph3 { --phc: var(--p3); } .ph4 { --phc: var(--c-revenue); }
+.card > header { margin: -18px -18px 14px; padding: 12px 18px; border-radius: var(--r) var(--r) 0 0; border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.card[class*=" a-"] > header { background: color-mix(in srgb, var(--ac) 12%, var(--surface)); box-shadow: inset 0 3px 0 var(--ac); }
+.card.plan { border-top: 4px solid var(--phc, var(--accent)); }
+.card.plan > header { background: color-mix(in srgb, var(--phc, var(--accent)) 12%, var(--surface)); }
+.card.plan > header h2 .phn { color: var(--phc); }
+.heat th.ph1, .heat th.ph2, .heat th.ph3 { color: var(--phc); box-shadow: inset 0 -3px 0 var(--phc); }
+.chip.good { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--good) 45%, transparent); }
+.chip.warn { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 45%, transparent); }
+.chip.bad { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 45%, transparent); }
+.scorebox { border-radius: 12px; padding: 14px 16px; border: 1.5px solid var(--line); background: var(--sunk); }
+.scorebox.v-good { background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 55%, transparent); }
+.scorebox.v-warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+.scorebox.v-bad { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 55%, transparent); }
+.scorebox.v-good .bignum { color: var(--good); } .scorebox.v-warn .bignum { color: var(--warn); } .scorebox.v-bad .bignum { color: var(--bad); }
+.scorebox .cp { background: var(--surface); }
+.vw-do, .vw-dont { border-radius: 10px; padding: 12px 14px 14px; border-left: 5px solid; }
+.vw-do { background: var(--good-soft); border-color: var(--good); } .vw-dont { background: var(--bad-soft); border-color: var(--bad); }
+.vw-do li::marker { color: var(--good); } .vw-dont li::marker { color: var(--bad); }
+.pm-delall { margin-top: 22px; border: 1.5px solid var(--bad); background: var(--bad-soft); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; justify-items: start; }
+.pm-delall h2 { color: var(--bad); margin: 0; }
+/* color pass 2: section identities, tinted page, solid status chips, colored tabs */
+:root {
+  --sec-ramp: #0369a1; --sec-score: #6d28d9; --sec-risk: #c2410c; --sec-comp: #0f766e; --sec-log: #15803d; --sec-entries: #be185d;
+  --sec-guide: #4338ca; --sec-terms: #b45309; --sec-feedback: #be185d; --sec-delete: #b8372a; --on-solid: #ffffff;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --sec-ramp: #7dd3fc; --sec-score: #c4b5fd; --sec-risk: #fdba74; --sec-comp: #5eead4; --sec-log: #86efac; --sec-entries: #f9a8d4;
+  --sec-guide: #a5b4fc; --sec-terms: #fcd34d; --sec-feedback: #f9a8d4; --sec-delete: #f07a6b; --on-solid: #0b1215; } }
+:root[data-theme="dark"] {
+  --sec-ramp: #7dd3fc; --sec-score: #c4b5fd; --sec-risk: #fdba74; --sec-comp: #5eead4; --sec-log: #86efac; --sec-entries: #f9a8d4;
+  --sec-guide: #a5b4fc; --sec-terms: #fcd34d; --sec-feedback: #f9a8d4; --sec-delete: #f07a6b; --on-solid: #0b1215; }
+
+/* soft tinted page instead of flat white */
+body { background: color-mix(in srgb, var(--p2) 6%, var(--page)); }
+.console { background: color-mix(in srgb, var(--p1) 5%, var(--bg)); }
+.wrap { background: linear-gradient(165deg, color-mix(in srgb, var(--p1) 8%, transparent), color-mix(in srgb, var(--p2) 7%, transparent) 55%, color-mix(in srgb, var(--p3) 6%, transparent)); }
+.bar { background: linear-gradient(90deg, color-mix(in srgb, var(--p1) 9%, var(--surface)), color-mix(in srgb, var(--p2) 9%, var(--surface)) 60%, color-mix(in srgb, var(--p3) 7%, var(--surface))); }
+.docs { background: color-mix(in srgb, var(--sec-comp) 5%, transparent); }
+.foot { background: color-mix(in srgb, var(--p2) 6%, transparent); }
+
+/* every tab has its own color; the open tab is solid */
+#tabProgram { --tc: var(--sec-score); } #tabWizard { --tc: var(--sec-log); } #tabGuide { --tc: var(--sec-guide); }
+#tabPrivacy { --tc: var(--sec-comp); } #tabTerms { --tc: var(--sec-terms); } #tabFeedback { --tc: var(--sec-feedback); }
+.tabs { background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line); flex-wrap: wrap; }
+.tabs button { color: color-mix(in srgb, var(--tc) 72%, var(--ink)); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.tabs button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tc); flex: none; }
+.tabs button:hover { background: color-mix(in srgb, var(--tc) 14%, transparent); }
+.tabs button[aria-pressed=true] { background: var(--tc); color: var(--on-solid); box-shadow: 0 2px 6px color-mix(in srgb, var(--tc) 35%, transparent); }
+.tabs button[aria-pressed=true]::before { background: var(--on-solid); }
+
+/* cards: section color as a thick left border, tinted body, colored header band */
+.card { --sc: var(--accent); background: color-mix(in srgb, var(--sc) 4%, var(--surface)); border-color: color-mix(in srgb, var(--sc) 22%, var(--line)); border-left: 6px solid var(--sc); }
+.card > header { background: color-mix(in srgb, var(--sc) 15%, var(--surface)); box-shadow: inset 0 4px 0 var(--sc); border-bottom-color: color-mix(in srgb, var(--sc) 30%, var(--line)); margin-left: -18px; border-top-left-radius: 0; }
+.card > header h1, .card > header h2, .card > h2, .card > h3 { color: color-mix(in srgb, var(--sc) 70%, var(--ink)); }
+.card > header .muted { color: color-mix(in srgb, var(--sc) 30%, var(--ink)); }
+.card[class*=" a-"] > header { background: color-mix(in srgb, var(--sc) 15%, var(--surface)); box-shadow: inset 0 4px 0 var(--sc); }
+.card:has(> .summary) { --sc: var(--sec-ramp); }
+.card:has(> .summary) + .card { --sc: var(--sec-score); }
+.card.chart { --sc: var(--ac, var(--sec-score)); }
+.grid2 > .card:has(.heat) { --sc: var(--sec-ramp); }
+.card:has(#logForm) { --sc: var(--sec-log); }
+.card:has(#logForm) + .card { --sc: var(--sec-entries); }
+.card.plan { --sc: var(--sec-risk); border-top: 0; }
+.card.plan > header { background: color-mix(in srgb, var(--sc) 15%, var(--surface)); box-shadow: inset 0 4px 0 var(--phc, var(--sc)); }
+.guide > .card:first-child { --sc: var(--sec-guide); }
+.guide .grid2 > .card:nth-child(1) { --sc: var(--sec-score); }
+.guide .grid2 > .card:nth-child(2) { --sc: var(--sec-ramp); }
+.guide .grid2 > .card > h2 { padding-bottom: 8px; margin-bottom: 10px; border-bottom: 3px solid color-mix(in srgb, var(--sc) 45%, transparent); }
+.wz > .card { --sc: var(--sec-log); }
+.card .card.review { border-left-width: 4px; }
+pre.code { background: color-mix(in srgb, var(--sc, var(--accent)) 10%, var(--surface)); border-left: 4px solid var(--sc, var(--accent)); }
+
+/* ramp stages: tinted phase segments and checkpoints */
+.summary h1 { color: color-mix(in srgb, var(--sec-ramp) 55%, var(--ink)); }
+.summary .eyebrow { color: color-mix(in srgb, var(--sec-ramp) 70%, var(--ink)); }
+.tl-seg:not(.done):not(.now) { background: color-mix(in srgb, var(--pc) 13%, var(--surface)); color: color-mix(in srgb, var(--pc) 55%, var(--ink)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 35%, transparent); }
+.tl-seg.done { background: color-mix(in srgb, var(--pc) 30%, var(--surface)); }
+.checkpoints .cp { background: color-mix(in srgb, var(--pc) 9%, var(--surface)); border-color: color-mix(in srgb, var(--pc) 30%, var(--line)); }
+.checkpoints .cp .eyebrow { color: color-mix(in srgb, var(--pc) 70%, var(--ink)); }
+
+/* tables: tinted header row and striped rows */
+.card th { background: color-mix(in srgb, var(--sc, var(--accent)) 14%, var(--surface)); color: color-mix(in srgb, var(--sc, var(--accent)) 60%, var(--ink)); border-bottom: 2px solid color-mix(in srgb, var(--sc, var(--accent)) 45%, transparent); }
+.heat th.ph1, .heat th.ph2, .heat th.ph3 { background: color-mix(in srgb, var(--phc) 16%, var(--surface)); color: color-mix(in srgb, var(--phc) 60%, var(--ink)); }
+.card tbody tr:nth-child(even):not(.sel) > td:not(.cell) { background: color-mix(in srgb, var(--sc, var(--accent)) 7%, transparent); }
+.card tbody tr.click:not(.sel):hover > td { background: color-mix(in srgb, var(--sc, var(--accent)) 14%, transparent); }
+.card tr.sel > td { background: color-mix(in srgb, var(--sc, var(--accent)) 20%, var(--surface)); }
+.card tr.sel > td:first-child { box-shadow: inset 4px 0 0 var(--sc, var(--accent)); }
+td { border-bottom-color: color-mix(in srgb, var(--sc, var(--accent)) 15%, var(--line)); }
+.cell.good { background: color-mix(in srgb, var(--good) 20%, var(--surface)); color: color-mix(in srgb, var(--good) 65%, var(--ink)); }
+.cell.warn { background: color-mix(in srgb, var(--warn) 20%, var(--surface)); color: color-mix(in srgb, var(--warn) 65%, var(--ink)); }
+.cell.bad { background: color-mix(in srgb, var(--bad) 20%, var(--surface)); color: color-mix(in srgb, var(--bad) 65%, var(--ink)); }
+
+/* status chips and pills: solid green / amber / red */
+.chip.good, .pill.good { background: var(--good); color: var(--on-solid); box-shadow: none; }
+.chip.warn, .pill.warn { background: var(--warn); color: var(--on-solid); box-shadow: none; }
+.chip.bad, .pill.bad { background: var(--bad); color: var(--on-solid); box-shadow: none; }
+.chip.none, .pill.none { background: color-mix(in srgb, var(--muted) 18%, var(--surface)); color: color-mix(in srgb, var(--muted) 60%, var(--ink)); }
+.pm.good { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--good) 50%, transparent); }
+.pm.warn { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 50%, transparent); }
+.pm.bad { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 50%, transparent); }
+
+/* notices */
+.notice { border-left: 5px solid var(--sec-ramp); background: color-mix(in srgb, var(--sec-ramp) 12%, var(--surface)); }
+.notice.warn { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 16%, var(--surface)); }
+
+/* compliance / co-employment notes */
+.vw { background: color-mix(in srgb, var(--sec-comp) 7%, var(--surface)); border-color: color-mix(in srgb, var(--sec-comp) 30%, var(--line)); border-left: 7px solid var(--sec-comp); }
+.vw > h3 { color: color-mix(in srgb, var(--sec-comp) 70%, var(--ink)); font-size: 1.15rem; }
+.vw-law { border-top: 2px dashed color-mix(in srgb, var(--sec-comp) 40%, transparent); padding-top: 10px; }
+.vw-note { background: color-mix(in srgb, var(--sec-comp) 11%, var(--surface)); border-left: 4px solid var(--sec-comp); border-radius: 8px; padding: 10px 14px; color: color-mix(in srgb, var(--sec-comp) 25%, var(--ink)); }
+.tc li:nth-child(5) { background: color-mix(in srgb, var(--sec-comp) 10%, var(--surface)); border-left: 4px solid var(--sec-comp); border-radius: 8px; padding: 2px 14px 12px; margin: 10px 0; }
+
+/* docs section */
+.flow li { background: color-mix(in srgb, var(--fc) 8%, var(--surface)); border-color: color-mix(in srgb, var(--fc) 28%, var(--line)); }
+.flow li .flow-n { color: color-mix(in srgb, var(--fc) 70%, var(--ink)); }
+.docs-grid > div { background: color-mix(in srgb, var(--dc) 7%, var(--surface)); border-radius: 0 10px 10px 0; padding: 14px 16px; }
+.docs-grid h3 { color: color-mix(in srgb, var(--dc) 65%, var(--ink)); }
+
+/* privacy, terms, feedback and delete dialogs each get a color */
+.modal { --mc: var(--accent); background: color-mix(in srgb, var(--mc) 4%, var(--surface)); border-left: 6px solid var(--mc); }
+.modal:has(.pm-delall) { --mc: var(--sec-comp); }
+.modal:has(ol.tc) { --mc: var(--sec-terms); }
+.modal:has(.fb) { --mc: var(--sec-feedback); }
+.modal:has(.pm-warn) { --mc: var(--sec-delete); }
+.modal::before { background: linear-gradient(90deg, var(--mc), color-mix(in srgb, var(--mc) 40%, var(--p2))); height: 7px; }
+.modal h1 { color: color-mix(in srgb, var(--mc) 65%, var(--ink)); }
+.modal h2 { color: color-mix(in srgb, var(--mc) 60%, var(--ink)); border-left: 4px solid var(--mc); padding-left: 10px; }
+.modal .pm-delall h2 { border-left: 0; padding-left: 0; color: var(--bad); }
+.tc li::marker { color: var(--mc); }
+.modal .pm-now { background: color-mix(in srgb, var(--mc) 12%, var(--surface)); border-left: 4px solid var(--mc); }
+.modal .ack { background: color-mix(in srgb, var(--mc) 8%, var(--surface)); border-color: color-mix(in srgb, var(--mc) 30%, var(--line)); }
+/* AA contrast on the new tints */
+:root { --shade: #0f2740; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shade: #ffffff; } }
+:root[data-theme="dark"] { --shade: #ffffff; }
+.card.plan > header h2 .phn { color: color-mix(in srgb, var(--phc) 60%, var(--ink)); }
+.tl-seg.now { background: color-mix(in srgb, var(--pc) 62%, var(--shade)); color: var(--on-solid); }
+.checkpoints .cp .eyebrow { color: color-mix(in srgb, var(--pc) 55%, var(--ink)); }
+.pm.good { color: color-mix(in srgb, var(--good) 70%, var(--ink)); } .pm.warn { color: color-mix(in srgb, var(--warn) 70%, var(--ink)); } .pm.bad { color: color-mix(in srgb, var(--bad) 70%, var(--ink)); }
+.card .dir, .choice small, .docs .eyebrow, .docs-p { color: color-mix(in srgb, var(--muted) 70%, var(--ink)); }
+.flow li .flow-n { color: color-mix(in srgb, var(--fc) 55%, var(--ink)); }
+.vw-do > b { color: color-mix(in srgb, var(--good) 70%, var(--ink)); } .vw-dont > b { color: color-mix(in srgb, var(--bad) 70%, var(--ink)); }
+/* terms notice: one dismissible line at the bottom; using the app counts as acceptance */
+.tc-note { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px;
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(8, 18, 30, 0.12); font-size: 0.9rem; }
+.tc-note[hidden] { display: none; }
+.fb-agree { font-size: 0.85rem; margin-top: 10px; }
+.fb-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.9rem; }
+.tc-note a { font-weight: 600; }
+.tc-note .btn { min-height: 40px; padding: 6px 18px; }
+body.has-note .foot { padding-bottom: 80px; }
+body.has-note .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+/* phones: 40px tap targets, 16px inputs (no iOS zoom on focus) */
+@media (max-width: 720px) {
+  .btn, .lang button, .tabs button, .fb-n, select { min-height: 40px; }
+  .lang button { min-width: 40px; }
+  body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { font-size: 16px; }
+  input[type=range] { min-height: 40px; }
+  .foot-links a { display: inline-block; padding: 10px 0; }
+  .tc-note { flex-wrap: nowrap; justify-content: space-between; }
+}
+.tc-accepted { background: var(--good-soft); color: color-mix(in srgb, var(--good) 70%, var(--ink)); border-left: 4px solid var(--good); border-radius: 8px; padding: 8px 12px; font-weight: 600; margin: 10px 0 0; }
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <p class="hero-eyebrow" data-t="Vendor management">Vendor management</p>
+    <h1 class="hero-title">Vendor <span class="grad">Ramp</span> Tracker</h1>
+    <p class="hero-lede" data-t="hero.lede">A 90-day proficiency console for outsourced teams. When you hire a vendor the trust is already there; the work is building a partnership strong enough to drive results. Anyone can choose the metrics that matter, log results, and see in plain language where the vendor's leaders should focus, what support the team needs from you under the agreement, and when they are ready at day 90.</p>
+    <div class="hero-phases"><span class="hp h1" data-t="Day 30 · Learn">Day 30 · Learn</span><span class="hp h2" data-t="Day 60 · Build">Day 60 · Build</span><span class="hp h3" data-t="Day 90 · Perform">Day 90 · Perform</span></div>
+    <div class="hero-cta">
+      <a class="hbtn solid" href="#demo" data-action="playDemo" data-t="Try the live demo">Try the live demo</a>
+      <a class="hbtn line" href="#how" data-t="How it scores">How it scores</a>
+    </div>
+  </div>
+</header>
+
+<section class="console-wrap" id="demo">
+  <div class="console">
+    <div class="bar">
+      <div class="bar-in">
+        <div class="brand">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 18 L8 12 L12 15 L20 4" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="4" r="2" fill="var(--accent)"/></svg>
+          Vendor Ramp Tracker
+        </div>
+        <div class="tabs" role="group" aria-label="Views">
+          <button id="tabProgram" data-action="view" data-view="program" data-t="Scorecard">Scorecard</button>
+          <button id="tabWizard" data-action="new" data-t="New program">New program</button>
+          <button id="tabGuide" data-action="view" data-view="guide" data-t="Tableau export">Tableau export</button>
+          <button id="tabPrivacy" data-action="privacy" data-t="Privacy & security">Privacy &amp; security</button>
+          <button id="tabTerms" data-action="terms" data-t="Terms">Terms</button>
+          <button id="tabFeedback" data-action="feedback" data-t="Feedback">Feedback</button>
+        </div>
+        <div class="pills" id="pills"></div>
+        <select id="progSel" aria-label="Program"></select>
+        <div class="lang" role="group" aria-label="Language">
+          <button data-action="lang" data-lang="en" id="langEn">EN</button>
+          <button data-action="lang" data-lang="es" id="langEs">ES</button>
+        </div>
+      </div>
+    </div>
+    <main class="wrap" id="app"></main>
+    <p class="copyright" data-t="foot.short">foot.short</p>
+  </div>
+</section>
+
+<section class="docs" id="how">
+  <div class="docs-in" id="docs"></div>
+</section>
+<footer class="foot">
+  <div class="docs-in">
+    <p data-t="foot.by">foot.by</p>
+    <p><span data-t="foot.copy">foot.copy</span></p>
+    <p class="foot-links"><a href="#demo" data-action="privacy" data-t="Privacy & security">Privacy &amp; security</a> · <a href="#demo" data-action="terms" data-t="Terms & conditions">Terms &amp; conditions</a> · <a href="#demo" data-action="feedback" data-t="Share feedback">Share feedback</a> · <a href="#demo" data-action="delAll" data-t="Delete all my data">Delete all my data</a></p>
+    <p data-t="terms.short">terms.short</p>
+  </div>
+</footer>
+<div class="tc-note" id="tcNote" hidden><span id="tcNoteText"></span><button type="button" class="btn navy" data-action="tcNoteOk">OK</button></div>
+<div class="modal-back" id="privModal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="privTitle" tabindex="-1" id="privBox"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+// ---------- language ----------
+let LANG = 'en';
+try { LANG = localStorage.getItem('vrt.lang') || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'); } catch { LANG = (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'; }
+const ES = {
+  "Delete all my data": "Borrar todos mis datos",
+  "delall.title": "¿Borrar todos tus datos?",
+  "delall.what.local": "Vas a eliminar <b>todos tus programas, resultados y ajustes</b> guardados en este navegador, incluido tu idioma y tu aceptación de los Términos y condiciones (se te pedirá aceptarlos de nuevo).",
+  "delall.what.db": "Vas a eliminar <b>tus propios datos</b>: los comentarios que enviaste desde esta página y los ajustes guardados en este navegador, incluido tu idioma y tu aceptación de los Términos y condiciones (se te pedirá aceptarlos de nuevo). Los programas y resultados del espacio compartido pertenecen al equipo y no se eliminan aquí: elimínalos uno por uno con Eliminar programa, si te corresponde decidirlo.",
+  "delall.ack": "Entiendo que mis datos se eliminarán de forma permanente y no se pueden recuperar. Acepto toda la responsabilidad por eliminarlos. Acepto que Vendor Ramp Tracker y su desarrolladora no son responsables de ninguna pérdida de datos, y renuncio a cualquier derecho a presentar un reclamo o una demanda contra ellos por ello, en la medida máxima que permita la ley.",
+  "delall.final": "¿Estás seguro? Esto no se puede deshacer y no habrá forma de recuperar tus datos.",
+  "Your data was deleted.": "Tus datos fueron eliminados.",
+  "Couldn't delete everything. Check your connection and try again.": "No se pudo eliminar todo. Revisa tu conexión e inténtalo de nuevo.",
+  "priv.delall.local": "Borra cada programa, resultado y ajuste que esta app guardó para ti en este navegador, después de dos advertencias.",
+  "priv.delall.db": "Borra los comentarios que enviaste y los ajustes guardados en este navegador, después de dos advertencias. Los programas del espacio compartido pertenecen al equipo.",
+  'tc.h.vendors': 'Trabajar con equipos de proveedores',
+  'tc.vendors': 'La app está pensada para gestionar la relación con un proveedor a nivel de contrato y de equipo. No te pide dirigir, programar, dar coaching, evaluar ni sancionar al personal del proveedor, y aceptas no usarla para eso. Las reglas laborales y de relación laboral compartida cambian según el país; consulta con tu equipo legal antes de cambiar la forma de trabajar con un proveedor.',
+  'Working with vendors the right way': 'Trabajar con proveedores de la forma correcta',
+  'vw.why': 'Tú gestionas el acuerdo y los resultados del equipo. El proveedor gestiona a su personal. Dirigir al personal de un proveedor como si fuera tuyo puede hacer que tu empresa parezca su empleador (relación laboral compartida o patrón solidario), con riesgos legales, fiscales y de prestaciones para ambas empresas.',
+  'Do': 'Sí',
+  'Don\'t': 'No',
+  'vw.do1': 'Gestiona con base en el contrato y en resultados a nivel de equipo, como las métricas de esta app.',
+  'vw.do2': 'Comparte retroalimentación, datos y ejemplos con la gerencia del proveedor, y deja que sus líderes den coaching a su propio personal.',
+  'vw.do3': 'Da lo que dice el acuerdo: herramientas, accesos a sistemas, guías, pronósticos y requisitos claros.',
+  'vw.dont1': 'Asignar, programar, supervisar, dar coaching, evaluar o sancionar a personas del proveedor, o darles instrucciones del día a día.',
+  'vw.dont2': 'Contratar, despedir o fijar el salario del personal del proveedor, o decidir quién trabaja en tu cuenta, salvo lo que permita el contrato.',
+  'vw.dont3': 'Tratarlos como empleados tuyos (puestos, credenciales, prestaciones, eventos internos o evaluaciones de desempeño) a menos que tu contrato y tu equipo legal lo permitan.',
+  'vw.law': 'Las reglas cambian según el país. Por ejemplo, en Estados Unidos el criterio de empleador conjunto (joint employer) revisa si una empresa controla las condiciones esenciales de trabajo, y en México la reforma de subcontratación de 2021 limita la subcontratación a servicios especializados registrados ante la Secretaría del Trabajo (REPSE). Esto es orientación general, no asesoría legal: consulta con tus equipos legal y de compras.',
+  'vw.plan': 'Nosotros gestionamos el acuerdo y los resultados del equipo; el proveedor gestiona a su personal. Plantea estos puntos con los líderes del proveedor, no con agentes individuales.',
+  'Vendor management': 'Gestión de proveedores',
+  'hero.lede': 'Una consola de competencia a 90 días para equipos tercerizados. Cuando contratas a un proveedor, la confianza ya existe; el trabajo es construir una colaboración sólida. Cualquier persona puede elegir las métricas que importan, registrar resultados y ver en lenguaje sencillo en qué deben enfocarse los líderes del proveedor, qué apoyo necesita el equipo de tu parte según el acuerdo y cuándo está listo en el día 90.',
+  'Try the live demo': 'Probar la demo en vivo', 'How it scores': 'Cómo se califica',
+  'Scorecard': 'Tablero', 'New program': 'Nuevo programa', 'Tableau export': 'Exportar a Tableau',
+  // reference data
+  'Customer support': 'Atención al cliente', 'Phone, chat, email or ticket queues': 'Colas de teléfono, chat, correo o tickets',
+  'Sales': 'Ventas', 'Inbound or outbound selling, upsell': 'Ventas entrantes o salientes, venta adicional',
+  'Operations / back office': 'Operaciones / back office', 'Processing, fulfillment, data work': 'Procesamiento, cumplimiento de pedidos, manejo de datos',
+  'Collections': 'Cobranza', 'Recovery, payment arrangements': 'Recuperación, acuerdos de pago',
+  'Something else': 'Otro tipo de trabajo', 'Start from general metrics and add your own': 'Parte de métricas generales y agrega las tuyas',
+  'Productivity': 'Productividad', 'Quality': 'Calidad', 'Speed': 'Rapidez', 'Customer experience': 'Experiencia del cliente', 'Compliance': 'Cumplimiento', 'Revenue': 'Ingresos', 'Custom': 'Personalizada',
+  'How much work gets done': 'Cuánto trabajo se completa', 'How accurate or correct the work is': 'Qué tan preciso o correcto es el trabajo', 'How fast work is completed': 'Qué tan rápido se completa el trabajo',
+  'How customers rate the experience': 'Cómo califican los clientes la experiencia', 'Following schedule, policy and regulation': 'Cumplir horarios, políticas y regulaciones', 'Money brought in or recovered': 'Dinero generado o recuperado',
+  'CSAT': 'CSAT', 'Average handle time': 'Tiempo promedio de atención', 'First contact resolution': 'Resolución en el primer contacto', 'QA score': 'Puntaje de calidad (QA)',
+  'Contacts per hour': 'Contactos por hora', 'Schedule adherence': 'Adherencia al horario', 'Transfer rate': 'Tasa de transferencia', 'NPS': 'NPS',
+  'Conversion rate': 'Tasa de conversión', 'Revenue per rep': 'Ingresos por asesor', 'Calls per day': 'Llamadas por día', 'Average deal size': 'Valor promedio de venta',
+  'Pipeline created': 'Pipeline generado', 'Speed to lead': 'Tiempo de respuesta al lead', 'CRM data accuracy': 'Exactitud de datos en CRM', 'Call QA score': 'Puntaje de calidad de llamadas',
+  'Units per hour': 'Unidades por hora', 'Error rate': 'Tasa de error', 'On-time completion': 'Cumplimiento a tiempo', 'Cycle time': 'Tiempo de ciclo', 'SLA compliance': 'Cumplimiento de SLA',
+  'Rework rate': 'Tasa de retrabajo', 'Internal customer rating': 'Calificación del cliente interno',
+  'Recovery rate': 'Tasa de recuperación', 'Dollars collected': 'Monto cobrado', 'Promise-to-pay kept': 'Promesas de pago cumplidas', 'Right-party contacts per hour': 'Contactos efectivos por hora',
+  'Compliance QA': 'Calidad de cumplimiento', 'Complaint rate': 'Tasa de quejas',
+  'Output per day': 'Producción por día', 'Quality score': 'Puntaje de calidad', 'Turnaround time': 'Tiempo de entrega', 'Customer rating': 'Calificación del cliente', 'Policy adherence': 'Apego a políticas', 'Revenue influenced': 'Ingresos influenciados',
+  'Gradual': 'Gradual', 'Steady': 'Constante', 'Fast': 'Rápida',
+  'Complex work, long learning curve': 'Trabajo complejo, curva de aprendizaje larga', 'Typical vendor onboarding': 'Incorporación típica de un proveedor', 'Experienced team, simple process': 'Equipo con experiencia, proceso sencillo',
+  'Days 1–30': 'Días 1–30', 'Days 31–60': 'Días 31–60', 'Days 61–90': 'Días 61–90', 'Day 91+': 'Día 91+',
+  'Learn': 'Aprender', 'Build': 'Desarrollar', 'Perform': 'Desempeñar', 'Sustain': 'Sostener',
+  'On track': 'En meta', 'Fine-tune': 'Ajustar', 'Needs support': 'Necesita apoyo', 'No data': 'Sin datos',
+  // demo
+  'Northwind BPO (sample)': 'Northwind BPO (ejemplo)', 'Tier 1 voice — Manila': 'Voz nivel 1 — Manila', 'Vendor manager': 'Gerente de proveedores',
+  // store notices
+  'Loading programs…': 'Cargando programas…',
+  'Programs and results are saved in this browser only. Use Tableau export to share them or load them into Tableau.': 'Los programas y resultados se guardan solo en este navegador. Usa Exportar a Tableau para compartirlos o cargarlos en Tableau.',
+  'You can view this tracker but not change it. Ask the owner for Contributor access to log results.': 'Puedes ver este tablero pero no modificarlo. Pide al propietario acceso de Colaborador para registrar resultados.',
+  'demo.notice': '<b>Demo interactiva con un proveedor de ejemplo.</b> Northwind BPO está incorporando un equipo de voz de nivel 1. Presiona reproducir para ver sus primeros 98 días: las metas suben en los días 30, 60 y 90, el plan de colaboración cambia y llega el veredicto del día 90. Todos los números son datos de ejemplo, calificados con las mismas reglas que los programas reales.',
+  'Pause': 'Pausar', 'Replay from day 1': 'Repetir desde el día 1', 'Play the 90 days': 'Reproducir los 90 días', 'Set up your own vendor': 'Configura tu propio proveedor', 'Demo day': 'Día de la demo',
+  // assessment
+  'Proficient at day 90': 'Competente en el día 90', 'Nearly there: vendor-led targeted coaching': 'Casi listo: coaching focalizado a cargo del proveedor', 'Extend the ramp with a joint support plan': 'Extender la rampa con un plan de apoyo conjunto',
+  'Starts {d}': 'Inicia el {d}', 'Waiting for data': 'Esperando datos', 'On pace for proficiency': 'Al ritmo para ser competente', 'Vendor-led coaching in a few areas': 'Coaching del proveedor en algunas áreas', 'Needs joint support': 'Necesita apoyo conjunto',
+  'on pace': 'al ritmo', 'fine-tuning': 'en ajuste', 'need support': 'necesitan apoyo', 'waiting for data': 'esperando datos',
+  // partnership plan
+  'Partnership plan': 'Plan de colaboración', '{name} phase': 'fase {name}', 'Your metrics': 'Tus métricas',
+  'What to raise with the vendor\'s leaders, and the support we provide under the agreement. Areas on track are listed as strengths.': 'Qué plantear a los líderes del proveedor y qué apoyo damos según el acuerdo. Las áreas en meta aparecen como fortalezas.',
+  'Area': 'Área', 'What we ask the vendor\'s leaders to address': 'Qué pedimos a los líderes del proveedor', 'Support we provide under the agreement': 'Apoyo que damos según el acuerdo',
+  'Strengths to share with the vendor': 'Fortalezas para compartir con el proveedor', 'Every area is on track. Share the recognition with the vendor\'s leaders and keep the regular review cadence.': 'Todas las áreas están en meta. Comparte el reconocimiento con los líderes del proveedor y mantén la cadencia de revisión.',
+  'coach.quality': 'Pide al líder del proveedor que haga calibraciones semanales y revisiones de calidad con su equipo, y comparte con él los hallazgos de calidad.',
+  'coach.speed': 'Pide al líder del proveedor que acompañe a los asesores nuevos con sus asesores de mejor desempeño en atajos del proceso y uso de herramientas.',
+  'coach.cx': 'Comparte los contactos con baja calificación con el líder del proveedor para que sus líderes de equipo den coaching en resolución y tono.',
+  'coach.productivity': 'Una vez resueltos los bloqueos, pide al líder del proveedor su plan para mejorar el flujo de trabajo y el ritmo.',
+  'coach.compliance': 'Comparte las actualizaciones de políticas con el líder del proveedor y pídele que refuerce la capacitación y haga revisiones de adherencia con su equipo.',
+  'coach.revenue': 'Comparte los detalles de la oferta y ejemplos de alta conversión con el líder del proveedor, y pídele que haga role-plays con su equipo.',
+  'coach.custom': 'Acuerda con el líder del proveedor una acción, a cargo del lado del proveedor.',
+  'help.quality': 'Compartir guías más claras, ejemplos de buen trabajo y respuestas rápidas a dudas de políticas.',
+  'help.speed': 'Revisar herramientas, accesos y pasos de nuestro lado que los hacen más lentos.',
+  'help.cx': 'Compartir retroalimentación de clientes y rutas de escalamiento, y mantener al día la base de conocimiento.',
+  'help.productivity': 'Compartir pronósticos de volumen, confirmar el plan de dotación y quitar bloqueos de acceso.',
+  'help.compliance': 'Confirmar que las políticas estén documentadas y que los cambios se comuniquen a tiempo.',
+  'help.revenue': 'Revisar las ofertas, herramientas de precios y calidad de leads que les damos.',
+  'help.custom': 'Preguntar al líder del proveedor qué necesita de nosotros para llegar a la meta.',
+  // program view
+  'Vendor program': 'Programa de proveedor', 'started {d}': 'inició el {d}', 'Owner: {o}': 'Responsable: {o}', '{n} metrics': '{n} métricas', '{r} ramp': 'Rampa {r}',
+  'Day {d}': 'Día {d}', ' of 90': ' de 90', 'Not started': 'Sin iniciar', 'Sustain (past day 90)': 'Sostener (después del día 90)', '{name} phase cap': 'Fase {name}',
+  'Day 90 proficiency score': 'Puntaje de competencia del día 90', 'Current phase score': 'Puntaje de la fase actual',
+  "Weighted attainment against this phase's ramp target. 100% means every metric is at target.": 'Cumplimiento ponderado contra la meta de rampa de esta fase. 100% significa que todas las métricas están en meta.',
+  'Upcoming': 'Próximo', 'In progress': 'En curso', 'upcoming': 'próximo', 'no data': 'sin datos',
+  'Metric review': 'Revisión de métricas', 'Before start': 'Antes del inicio', 'select a row to chart it': 'selecciona una fila para graficarla',
+  'Metric': 'Métrica', 'Goal': 'Meta final', 'Phase target': 'Meta de fase', 'Phase avg': 'Prom. fase', 'Latest': 'Último', 'Attain.': 'Cumpl.', 'Status': 'Estado', 'Trend': 'Tendencia',
+  'Higher is better': 'Mayor es mejor', 'Lower is better': 'Menor es mejor', 'weight {w}': 'peso {w}', 'No metrics yet.': 'Aún no hay métricas.',
+  'Actual': 'Real', 'Ramp target': 'Meta de rampa', 'Final goal': 'Meta final',
+  '30 / 60 / 90 checkpoint review': 'Revisión de hitos 30 / 60 / 90', "Phase average vs. that phase's target": 'Promedio de la fase vs. la meta de esa fase', '{p}% of goal': '{p}% de la meta',
+  'Log results': 'Registrar resultados', 'Leave a metric blank to skip it': 'Deja una métrica en blanco para omitirla', 'Date': 'Fecha', 'Note (optional)': 'Nota (opcional)',
+  'e.g. new script rolled out': 'p. ej. se lanzó un nuevo guion', 'Save results': 'Guardar resultados', 'The sample is read-only.': 'El ejemplo es de solo lectura.',
+  'Recent entries': 'Registros recientes', '{n} total': '{n} en total', 'Day': 'Día', 'Value': 'Valor', 'Note': 'Nota',
+  'Delete': 'Eliminar', 'Confirm delete': 'Confirmar', 'No results logged yet. Use the form to add the first ones.': 'Aún no hay resultados. Usa el formulario para agregar los primeros.',
+  'Export for Tableau': 'Exportar a Tableau', 'Edit goals and metrics': 'Editar metas y métricas', 'Delete program': 'Eliminar programa', 'Confirm: delete program and all results': 'Confirmar: eliminar el programa y todos sus resultados',
+  'No results logged for this metric yet': 'Aún no hay resultados para esta métrica', 'today': 'hoy', 'day': 'día', 'of target)': 'de la meta)',
+  // wizard
+  'Basics': 'Datos básicos', 'Type of work': 'Tipo de trabajo', 'Priorities': 'Prioridades', 'Metrics': 'Métricas', 'Goals & ramp': 'Metas y rampa', 'Review': 'Revisión',
+  'Who are you tracking?': '¿A quién vas a medir?',
+  'One program covers one vendor team ramping on one line of work. Track the team as a whole, not individual agents.': 'Un programa cubre a un equipo de un proveedor en una línea de trabajo. Mide al equipo completo, no a agentes individuales.',
+  'Vendor name': 'Nombre del proveedor', 'e.g. Acme Outsourcing': 'p. ej. Acme Outsourcing', 'Team or site': 'Equipo o sede', '(optional)': '(opcional)',
+  'e.g. Spanish chat, Bogotá': 'p. ej. chat en español, Bogotá', 'Program owner': 'Responsable del programa', 'Who reviews the results': 'Quién revisa los resultados', 'Day 1 of the 90 days': 'Día 1 de los 90 días',
+  'What kind of work is this vendor doing?': '¿Qué tipo de trabajo hace este proveedor?',
+  "This picks the metric suggestions you'll see next. You can always add your own.": 'Esto define las métricas sugeridas en el siguiente paso. Siempre puedes agregar las tuyas.',
+  'What matters most in the first 90 days?': '¿Qué es lo más importante en los primeros 90 días?',
+  'Choose one or more. Metrics in these areas get recommended and weighted higher in the score.': 'Elige una o más. Las métricas de estas áreas se recomiendan y pesan más en el puntaje.',
+  'Which metrics do you want to measure?': '¿Qué métricas quieres medir?',
+  'Pick 3 to 7 for a focused review. Recommended ones match your priorities.': 'Elige de 3 a 7 para una revisión enfocada. Las recomendadas coinciden con tus prioridades.',
+  'higher is better': 'mayor es mejor', 'lower is better': 'menor es mejor', 'typical goal {g}': 'meta típica {g}', 'Recommended': 'Recomendada', 'your metric': 'tu métrica',
+  'Add your own metric': 'Agrega tu propia métrica', 'Metric name': 'Nombre de la métrica', 'e.g. Orders entered without errors': 'p. ej. pedidos capturados sin errores',
+  'Unit': 'Unidad', 'Better when': 'Mejor cuando es', 'Higher': 'Mayor', 'Lower': 'Menor', 'Add metric': 'Agregar métrica',
+  'Set the goal and how fast they should ramp': 'Define la meta y qué tan rápido deben avanzar',
+  'ramp.help': 'La meta final es la competencia completa. La rampa define la meta de cada hito como una parte de esa meta. En métricas donde menor es mejor, las metas iniciales son más flexibles.',
+  'Weight': 'Peso', 'Day 30 / 60 / 90 targets': 'Metas día 30 / 60 / 90', 'high': 'alto', 'low': 'bajo',
+  'Review and save changes': 'Revisa y guarda los cambios', 'Review and create the program': 'Revisa y crea el programa',
+  'Vendor': 'Proveedor', 'Owner': 'Responsable', 'Work type': 'Tipo de trabajo', '90-day window': 'Ventana de 90 días', 'Ramp': 'Rampa',
+  '{pcts} of goal at days 30 / 60 / 90': '{pcts} de la meta en los días 30 / 60 / 90', 'Day 30': 'Día 30', 'Day 60': 'Día 60', 'Day 90 goal': 'Meta día 90',
+  'rule.day90': 'Regla del día 90: un equipo es <b>competente</b> cuando su puntaje ponderado de los días 61–90 es de al menos 100% y ninguna métrica está por debajo del 90% de su meta.',
+  'Edit program': 'Editar programa', 'New vendor program': 'Nuevo programa de proveedor', 'Cancel': 'Cancelar', 'Back': 'Atrás', 'Continue': 'Continuar', 'Save changes': 'Guardar cambios', 'Create program': 'Crear programa',
+  'Enter the vendor name.': 'Escribe el nombre del proveedor.', 'Choose the first day of the 90-day window.': 'Elige el primer día de la ventana de 90 días.',
+  'Choose the type of work.': 'Elige el tipo de trabajo.', 'Choose at least one priority.': 'Elige al menos una prioridad.', 'Pick at least one metric.': 'Elige al menos una métrica.',
+  'Enter a goal above zero for {m}.': 'Escribe una meta mayor que cero para {m}.', 'Give your metric a name.': 'Ponle nombre a tu métrica.',
+  "You don't have permission to save programs here.": 'No tienes permiso para guardar programas aquí.', "The program wasn't saved. Check your connection and try again.": 'No se guardó el programa. Revisa tu conexión e inténtalo de nuevo.',
+  // export
+  'Export two tidy CSV files and connect Tableau to them. Every number on the scorecard is calculated in the export too, so Tableau shows the same results.': 'Exporta dos archivos CSV ordenados y conecta Tableau a ellos. Cada número del tablero también se calcula en la exportación, así Tableau muestra los mismos resultados.',
+  'Programs': 'Programas', 'All programs': 'Todos los programas', 'Only {v}': 'Solo {v}', 'Download results CSV': 'Descargar CSV de resultados', 'Download ramp targets CSV': 'Descargar CSV de metas de rampa',
+  'No programs exist yet, so the export contains the sample program.': 'Aún no hay programas, así que la exportación incluye el programa de ejemplo.', 'Copy CSV': 'Copiar CSV',
+  'csv.note': 'Las columnas y los valores del CSV quedan en inglés para que los campos de Tableau sean los mismos en cualquier idioma.',
+  'Build the Tableau workbook': 'Arma el libro de Tableau',
+  'tab.1': 'En Tableau, elige <b>Conectar › Archivo de texto</b> y abre <code>vendor_results.csv</code>. Agrega <code>vendor_ramp_targets.csv</code> al lienzo.',
+  'tab.2': 'Relaciona ambos por <code>program_id</code>, <code>metric_id</code> y <code>phase</code>.', 'tab.3': 'Crea estos campos calculados:',
+  'tab.4': '<b>Tablero:</b> Proveedor y Métrica en Filas, Fase en Columnas, AVG(Attainment) como texto, con color por Estado.',
+  'tab.5': '<b>Curva de rampa:</b> Day Number en Columnas, Actual Value en Filas, y Target Value como eje doble dibujado en escalón. Filtra a una métrica.',
+  'tab.6': '<b>Ranking:</b> Proveedor en Filas, puntaje ponderado como barra, con una línea de referencia en 100%.',
+  'tab.7': 'Agrega filtros de Proveedor, Tipo de trabajo y Área de enfoque, y coloca las tres hojas en un dashboard.',
+  'Make it live with Salesforce': 'Conéctalo en vivo con Salesforce',
+  'sf.intro': 'La exportación CSV funciona hoy. Para datos que se actualicen solos, guarda los mismos tres registros en Salesforce y conecta Tableau a ellos. Tableau es un producto de Salesforce, así que el conector ya viene incluido.',
+  'sf.1': '<b>Ramp_Program__c</b>: proveedor (búsqueda a Account), equipo, responsable, fecha de inicio, % de rampa para los días 30, 60 y 90.',
+  'sf.2': '<b>Ramp_Metric__c</b> (hijo del programa): nombre, unidad, dirección, meta, peso, área de enfoque.',
+  'sf.3': '<b>Metric_Result__c</b> (hijo de la métrica): fecha, valor, nota. Campos de fórmula para número de día y fase.',
+  'sf.4': 'Reconstruye esta configuración guiada como un Screen Flow para que cualquiera cree programas de la misma forma. Luego conecta Tableau con <b>Conectar › Salesforce</b> y usa los cálculos de la izquierda. También puedes cargar estos CSV a los objetos con Data Loader.',
+  'Column reference': 'Referencia de columnas',
+  'col.day': 'Días desde el día 1 del programa (día 1 = fecha de inicio)', 'col.pct': 'Parte de la meta esperada en esa fase',
+  'col.target': 'La meta ajustada por el % de rampa. En métricas donde menor es mejor es meta ÷ % de rampa.', 'col.att': 'Real vs meta, donde 100 = en meta (tope de 150 en métricas donde menor es mejor)',
+  // toasts
+  "Download isn't available here. Copy the text below instead.": 'La descarga no está disponible aquí. Copia el texto de abajo.', 'Saved {f}': 'Se guardó {f}', 'Downloaded {f}': 'Se descargó {f}',
+  "The file wasn't saved. You can copy the text below.": 'No se guardó el archivo. Puedes copiar el texto de abajo.', 'CSV copied': 'CSV copiado', 'Press Ctrl+C (or ⌘C) to copy': 'Presiona Ctrl+C (o ⌘C) para copiar',
+  'Entry deleted': 'Registro eliminado', "Couldn't delete the entry. Try again.": 'No se pudo eliminar el registro. Inténtalo de nuevo.', 'Program deleted': 'Programa eliminado',
+  "Couldn't delete the program. Try again.": 'No se pudo eliminar el programa. Inténtalo de nuevo.', 'Changes saved': 'Cambios guardados', 'Program created': 'Programa creado',
+  'Choose a date for these results.': 'Elige una fecha para estos resultados.', 'Enter at least one value.': 'Escribe al menos un valor.',
+  'Saved {n} result(s) for {d}': 'Se guardaron {n} resultado(s) del {d}', "You don't have permission to log results here.": 'No tienes permiso para registrar resultados aquí.', "Results weren't saved. Try again.": 'No se guardaron los resultados. Inténtalo de nuevo.',
+  // docs section
+  'From a few questions to a day-90 verdict': 'De unas preguntas a un veredicto en el día 90',
+  'Step': 'Paso',
+  'Answer the setup questions': 'Responde las preguntas de configuración',
+  'doc.s1': 'Proveedor, fecha de inicio, tipo de trabajo y prioridades. Las respuestas filtran una biblioteca de métricas y recomiendan las que encajan.',
+  'Pick metrics and set goals': 'Elige métricas y define metas',
+  'doc.s2': 'Usa las métricas sugeridas o agrega las tuyas. Cada una tiene una meta, una dirección (mayor o menor es mejor) y un peso de 1 a 3.',
+  'Choose a ramp': 'Elige una rampa',
+  'doc.s3': 'Gradual, constante o rápida. La rampa define la meta de cada hito como una parte de la meta final, por ejemplo 70%, 85% y 100% en los días 30, 60 y 90.',
+  'doc.s4': 'Captura valores a diario o por semana. Cada valor se compara con la meta de su fase. En meta o arriba es "En meta", 90–99% es "Ajustar" (los líderes del proveedor dan coaching a su equipo) y menos de 90% es "Necesita apoyo" (coaching del proveedor más el apoyo que damos según el acuerdo).',
+  'Get the verdict': 'Obtén el veredicto',
+  'doc.s5': 'El puntaje ponderado de los días 61–90 define la competencia. El equipo necesita 100% o más en total, sin ninguna métrica por debajo del 90%.',
+  'Attainment': 'Cumplimiento', 'doc.att': 'Mayor es mejor: real ÷ meta. Menor es mejor: meta ÷ real. En métricas donde menor es mejor, las metas iniciales son más flexibles (meta ÷ % de rampa).',
+  'Weighted score': 'Puntaje ponderado', 'doc.ws': "Σ(peso × cumplimiento) ÷ Σ pesos. Cada métrica tiene un tope de 120%, para que una métrica fuerte no esconda una débil.",
+  'Partnership plan': 'Plan de colaboración', 'doc.ca': 'Las métricas se agrupan por área. Cada área que no está en meta muestra qué pedir a los líderes del proveedor y, cuando hace falta, el apoyo que damos según el acuerdo: herramientas, accesos, guías o pronósticos. Las áreas en meta son fortalezas para compartir con el proveedor.',
+  'About this project': 'Sobre este proyecto',
+  'Day 30 · Learn': 'Día 30 · Aprender', 'Day 60 · Build': 'Día 60 · Desarrollar', 'Day 90 · Perform': 'Día 90 · Desempeñar',
+  'Privacy and data': 'Privacidad y datos',
+  'Privacy & security': 'Privacidad y seguridad',
+
+  'Terms': 'Términos', 'Terms & conditions': 'Términos y condiciones', 'Last updated: {d}': 'Última actualización: {d}', 'tc.date': '12 de noviembre de 2026',
+  'tc.accepted': 'Aceptaste estos términos el {d}.', 'Language': 'Idioma',
+  'tc.see': 'Las reglas de uso, responsabilidad y garantías están en', 
+  'tcnote.text': 'Al usar esta app aceptas los <a href="#demo" data-action="terms">Términos</a> y el <a href="#demo" data-action="privacy">Aviso de privacidad</a>.', 'OK': 'Entendido',
+  'fb.agree': 'Al enviar aceptas los <a href="#demo" data-action="terms">Términos</a>.', 'Comments': 'Comentarios', 'fb.comment.ph': 'Qué funciona, qué falta o qué cambiarías',
+  'Email, if you would like a reply': 'Correo, si quieres respuesta', 'Other ways to send': 'Otras formas de enviar',
+  'tc.agree.shared': 'Este programa se guarda en el espacio compartido de esta página. Al crearlo aceptas los',
+  'tc.summary': '<b>En resumen:</b> la app es gratuita y se ofrece tal cual. Los planes son únicos para cada persona, gerente y empresa, y no garantizan resultados sin un seguimiento adecuado. Tú eres responsable de tus datos, y la app y su desarrolladora no responden por pérdidas de datos.',
+  'tc.agree.err': 'Acepta los Términos y condiciones para crear el programa.',
+  'tc.h.accept': 'Aceptación', 'tc.accept': 'Al usar Vendor Ramp Tracker aceptas estos términos. Si no estás de acuerdo, no uses la app.',
+  'tc.h.what': 'Qué es la app', 'tc.what': 'Una herramienta para configurar, dar seguimiento y revisar planes de competencia de 90 días para equipos de proveedores. Es un proyecto de portafolio de Karen Tinoco y se ofrece sin costo.',
+  'tc.h.results': 'Los planes son únicos; no hay garantía de éxito',
+  'tc.h.advice': 'No es asesoría profesional', 'tc.advice': 'La app no ofrece asesoría legal, laboral, de recursos humanos, financiera ni contractual. Las decisiones sobre proveedores, contratos, personal o personas siguen siendo tuyas y de tu empresa.',
+  'tc.h.resp': 'Tus responsabilidades', 'tc.resp': 'Eres responsable de la exactitud de los datos que ingresas, de tener derecho a usarlos y de cumplir las políticas de tu empresa y las leyes de protección de datos que apliquen. No ingreses información personal o confidencial que no tengas permiso de compartir.',
+  'tc.h.data': 'Tus datos y su eliminación',
+  'tc.h.liability': 'Limitación de responsabilidad', 'tc.liability': 'En la máxima medida permitida por la ley, la app y su desarrolladora no son responsables de ninguna pérdida directa, indirecta, incidental o consecuente, incluidos datos perdidos, ganancias perdidas o decisiones de negocio tomadas con la app.',
+  'tc.h.waiver': 'Renuncia a reclamos', 'tc.waiver': 'Al usar la app, y de nuevo cuando confirmas una eliminación, renuncias a cualquier reclamo o derecho a demandar a la app o a su desarrolladora por pérdida de datos, en la medida en que lo permita la ley.',
+  'tc.h.asis': 'Se ofrece tal cual', 'tc.asis': 'La app se ofrece tal cual y según disponibilidad, sin garantías de ningún tipo, en la medida en que lo permita la ley. Puede cambiar, no estar disponible o dejar de ofrecerse en cualquier momento.',
+  'tc.h.license': 'Licencia y derechos de autor', 'tc.license': '© 2026 Karen Tinoco. La app tiene licencia PolyForm Noncommercial 1.0.0: libre para usar, compartir y adaptar con fines no comerciales, dando crédito. El uso comercial requiere permiso por escrito.',
+  'tc.h.feedback': 'Comentarios', 'tc.feedback': 'Si envías comentarios, permites que se usen para mejorar la app, sin obligación ni pago. Los comentarios que envías de forma privada desde la app se entregan a la desarrolladora de la app (se guardan en su cuenta de Google). Los que publicas como issue de GitHub son públicos.',
+  'tc.h.changes': 'Cambios a estos términos', 'tc.changes': 'Estos términos pueden actualizarse. La fecha de arriba indica la versión más reciente. Si los términos cambian, la app muestra un aviso; si sigues usándola, aceptas los términos actualizados.',
+  'tc.h.contact': 'Contacto', 'tc.contact': 'Si tienes preguntas sobre estos términos, usa la pestaña Comentarios.',
+  'Feedback': 'Comentarios', 'Share feedback': 'Enviar comentarios', 'Terms of use': 'Términos de uso',
+  'terms.short': 'Solo orientación: los planes son únicos para cada persona, gerente y empresa, se basan en los datos ingresados y no garantizan resultados. Eliminar datos es permanente y es tu responsabilidad.',
+  'terms.h.results': 'Sin garantía de resultados', 'terms.h.data': 'Tus datos son tu responsabilidad', 'terms.h.asis': 'Se ofrece tal cual',
+  'terms.results': 'Cada plan es único y se adapta a la persona, el gerente y la empresa que lo configuran, con base solo en los datos que ingresan. Los puntajes, veredictos y sugerencias son orientación, no asesoría. La app no garantiza ningún resultado sin un seguimiento adecuado del proceso y de todos los datos relevantes.',
+  'terms.data': 'Eres responsable de los datos que ingresas, exportas y eliminas. La app y su desarrolladora no son responsables de ninguna pérdida de datos, incluidos los datos eliminados a propósito o al borrar los datos del navegador. Antes de eliminar, la app te pide reconocer esto dos veces. Borrar todos mis datos elimina todo lo que la app guardó para ti, incluida tu aceptación de estos términos. Exporta los CSV con regularidad para conservar tu propia copia.',
+  'terms.asis': 'La app se ofrece tal cual, sin garantías de ningún tipo, en la medida en que lo permita la ley.',
+  'Before you create this plan': 'Antes de crear este plan:',
+  'Delete this program?': '¿Eliminar este programa?', 'Delete this result?': '¿Eliminar este resultado?', 'Warning 1 of 2': 'Advertencia 1 de 2', 'Warning 2 of 2': 'Advertencia 2 de 2',
+  'del.program.what': 'Vas a eliminar <b>{name}</b> y su(s) {n} resultado(s).', 'del.entry.what': 'Vas a eliminar el resultado <b>{name}</b>.',
+  'del.permanent': 'Esto es permanente y no se puede deshacer.', 'del.shared': 'Se eliminará para todas las personas del equipo.',
+  'del.export': 'Si quieres conservar una copia, exporta los CSV antes de continuar.',
+  'del.ack': 'Entiendo que los datos eliminados no se pueden recuperar. Reconozco que Vendor Ramp Tracker y su desarrolladora no son responsables de ninguna pérdida de datos, y renuncio a cualquier reclamo o acción legal contra ellos por esa pérdida, en la medida en que lo permita la ley.',
+  'Export a copy first': 'Exportar una copia primero', 'Final warning': 'Advertencia final',
+  'del.final': '¿Estás seguro? {what} No habrá forma de recuperarlo.', 'del.final2': 'Esta es tu última oportunidad para conservar estos datos.',
+  'Keep my data': 'Conservar mis datos', 'Delete permanently': 'Eliminar definitivamente',
+  'fb.intro': 'Ayúdanos a mejorar Vendor Ramp Tracker. Tus comentarios se usan para planear las próximas versiones: qué funciona, qué falta y qué haría la app más útil para tus revisiones de proveedores.',
+  'How useful is the app for your vendor reviews?': '¿Qué tan útil es la app para tus revisiones de proveedores?', '1 = not useful · 5 = very useful': '1 = nada útil · 5 = muy útil',
+  'fb.db.note': 'Tus comentarios se guardan de forma privada para la dueña de la app. Otras personas que usan la app no pueden verlos.',
+  'fb.local.note': 'Enviar abre el formulario de comentarios de mi sitio web en una pestaña nueva. También puedes copiar tus comentarios y compartirlos de otra forma.',
+  'fb.db.note.owner': 'Tus comentarios se entregan de forma privada a la desarrolladora de la app (se guardan en su cuenta de Google) y también se guardan de forma privada para la dueña de la app. Otras personas que usan la app no pueden verlos.',
+  'fb.local.note.owner': 'Enviar comentarios los entrega de forma privada a la desarrolladora de la app (se guardan en su cuenta de Google). Otras personas que usan la app no pueden verlos. También puedes copiarlos, o enviarlos desde el formulario de mi sitio web.',
+  'Send feedback': 'Enviar comentarios', 'Copy feedback': 'Copiar comentarios', 'Send through my website': 'Enviar desde mi sitio web', 'Thank you': 'Gracias',
+  'fb.thanks': 'Gracias por tus comentarios. Se revisan para planear las próximas versiones de la app.',
+  'fb.empty': 'Elige una calificación o escribe un comentario antes de enviar.', 'Feedback copied': 'Comentarios copiados',
+  "Couldn't copy. Select the text in the boxes and copy it.": 'No se pudo copiar. Selecciona el texto de los cuadros y cópialo.',
+  'fb.failed': 'No se enviaron tus comentarios. Revisa tu conexión e inténtalo de nuevo.',
+  'Right now:': 'Ahora mismo:', 'Close': 'Cerrar',
+  'pm.local.lead': 'Tus programas son privados. Este sitio no tiene base de datos ni cuentas, así que otras personas que usan la app no pueden ver lo que escribes, y tampoco la dueña de la app.',
+  'pm.db.lead': 'Los programas de esta página se comparten con tu equipo. Todas las personas a las que el propietario da acceso ven los mismos programas y resultados.',
+  'pm.local.now': 'tus programas se guardan solo en este navegador.', 'pm.db.now': 'tus programas se guardan en el espacio de equipo compartido de esta página.',
+  'pm.h.saved': 'Dónde se guarda tu trabajo', 'pm.h.claude': 'Cuándo tus datos van a Claude', 'pm.h.export': 'Exportar a Tableau', 'pm.h.delete': 'Eliminar un programa',
+  'pm.claude': 'Nunca. La app no envía tus programas ni resultados a Claude ni a ningún otro servicio de IA. Todos los cálculos se hacen en tu navegador.',
+  'pm.local.security': 'No hay cuentas ni contraseñas, y la app nunca pide datos de inicio de sesión. No usa cookies ni rastreadores de publicidad. El sitio se entrega por HTTPS.',
+  'pm.db.security': 'El acceso se controla desde el menú Compartir de claude.ai: solo las personas invitadas pueden abrir la página, y su nivel de acceso define si pueden cambiar datos. Sin cookies de la app ni rastreadores de publicidad. La página se entrega por HTTPS.',
+  'pm.tip': 'Describe a los equipos del proveedor por rol o sede, nunca por el nombre de un agente, y deja fuera resultados individuales y datos de salud, financieros u otros datos personales. El proveedor gestiona a su personal; la calificación funciona a nivel de equipo.', 'Security': 'Seguridad', 'Shared team workspace': 'Espacio de equipo compartido', 'Saved in this browser only': 'Guardado solo en este navegador',
+  'sec.h.access': 'Acceso', 'sec.h.track': 'Rastreo', 'sec.h.conn': 'Conexión', 'sec.h.device': 'Computadoras compartidas', 'sec.h.delete': 'Eliminar datos', 'sec.h.files': 'Archivos exportados',
+  'sec.local.access': 'No hay cuentas ni contraseñas. La app nunca pide datos de inicio de sesión.',
+  'sec.db.access': 'El acceso se controla desde el menú Compartir de claude.ai. Solo las personas que invita el propietario pueden abrir la página, y su nivel de acceso define si pueden cambiar datos.',
+  'sec.track': 'La app no usa cookies, analítica ni rastreadores de publicidad.',
+  'sec.local.conn': 'El sitio se entrega por HTTPS y el código de la app se ejecuta solo en tu navegador.',
+  'sec.db.conn': 'claude.ai entrega la página por HTTPS.',
+  'sec.local.device': 'Cualquier persona que use el mismo perfil del navegador puede abrir la app y ver los programas guardados. En una computadora compartida, exporta tus CSV y borra los datos del navegador al terminar.',
+  'sec.db.device': 'Cualquier persona con tu sesión de claude.ai abierta en un dispositivo puede ver el espacio de trabajo. Cierra sesión en computadoras compartidas.',
+  'sec.local.delete': 'Eliminar programa borra de inmediato el programa y todos sus resultados de este navegador. Borrar todos mis datos, en este panel, elimina cada programa, resultado y ajuste después de dos advertencias.',
+  'sec.db.delete': 'Eliminar programa borra el programa y todos sus resultados del espacio compartido, para todas las personas.',
+  'sec.files': 'Los CSV son archivos de texto simple. Guárdalos y compártelos según la política de datos de tu empresa.', 'Privacy': 'Privacidad',
+  'priv.local.intro': 'Todo lo que escribes se queda en tu propio navegador. Este sitio no tiene base de datos ni cuentas, así que nadie más, ni siquiera la autora, puede ver tus programas o resultados.',
+  'priv.db.intro': 'Esta versión usa un espacio de equipo compartido. Todas las personas a las que el propietario da acceso ven los mismos programas y resultados.',
+  'priv.h.save': 'Guardado', 'priv.h.who': 'Quién puede verlos', 'priv.h.ai': 'Sin IA', 'priv.h.export': 'Exportar', 'priv.h.share': 'Compartir el enlace', 'priv.h.host': 'Alojamiento', 'priv.h.tip': 'Buena práctica',
+  'priv.h.feedback': 'Comentarios', 'priv.feedback': 'Los comentarios que envías con Enviar comentarios se entregan de forma privada a la desarrolladora de la app y se guardan en su cuenta de Google. Solo se envía lo que escribes en el formulario de comentarios.',
+  'priv.h.visits': 'Visitas', 'priv.visits': 'Las visitas se cuentan con GoatCounter, que no usa cookies y no recopila datos personales.',
+  'priv.local.save': 'Los programas y resultados se guardan al hacer clic en Crear programa, Guardar cambios o Guardar resultados. Quedan en este navegador, en esta computadora. Otro dispositivo o navegador no los verá, y borrar los datos del navegador los elimina. Exporta los CSV si quieres una copia.',
+  'priv.local.who': 'Solo tú, en este navegador. Nada se envía a un servidor.',
+  'priv.db.save': 'Los programas y resultados se guardan al hacer clic en Crear programa, Guardar cambios o Guardar resultados, en la base de datos de esta página. Está ligada a las cuentas de claude.ai, así que cada persona ve los mismos datos en cualquier dispositivo.',
+  'priv.db.who': 'Las personas con acceso de Colaborador o superior pueden agregar, editar y eliminar programas y resultados. Quienes tienen acceso de lectura solo pueden ver. Quien no tiene acceso no puede abrir la página.',
+  'priv.ai': 'La app no envía tus datos a Claude ni a ningún otro servicio de IA. Todos los cálculos se hacen en tu navegador.',
+  'priv.export': 'Los archivos CSV se descargan a tu propio dispositivo o se copian a tu portapapeles. No se guardan en ningún otro lugar.',
+  'priv.local.share': 'Compartir el enlace da la app, no tus datos. Cada persona empieza con el proveedor de ejemplo y sus propios programas.',
+  'priv.db.share': 'Cualquier persona a la que el propietario dé acceso verá los mismos programas. El proveedor de ejemplo vive en la página y nunca se guarda.',
+  'priv.host': 'El sitio carga sus tipografías desde Google Fonts{gh}. Como cualquier sitio web, estos servicios reciben datos técnicos de la solicitud, como tu dirección IP. Nunca reciben lo que escribes.',
+  'priv.host.gh': ' y está alojado en Netlify',
+  'priv.tip': 'Registra solo métricas a nivel de equipo. No escribas nombres, resultados individuales, evaluaciones ni información de salud de los agentes del proveedor: el proveedor gestiona a su personal.',
+  'priv.switch': 'Si necesitas que cada persona tenga su propio espacio privado, o que un equipo comparta los datos en el sitio público, la autora puede cambiar el modelo de almacenamiento.',
+  'foot.by': 'Vendor Ramp Tracker por Karen Tinoco. Diseñado y dirigido por la autora; implementado con Claude Code como programador de IA en pareja. Todos los datos de proveedores del ejemplo son simulados. Northwind BPO es una empresa ficticia; sin afiliación con ningún proveedor real.',
+  'foot.short': '© 2026 Karen Tinoco. PolyForm Noncommercial 1.0.0. Uso comercial solo con permiso.',
+  'foot.copy': '© 2026 Karen Tinoco. Licencia <a href="LICENSE.txt">PolyForm Noncommercial 1.0.0</a>: libre para usar, compartir y adaptar con fines no comerciales, dando crédito. Uso comercial solo con permiso.',
+  'doc.about': 'Creado para que las revisiones de incorporación de proveedores sean consistentes y reutilizables entre equipos. Los datos se exportan como archivos CSV ordenados para Tableau, y el modelo de datos corresponde directamente a objetos personalizados de Salesforce para un flujo en vivo. Consulta la pestaña <a href="#demo" data-action="view" data-view="guide">Exportar a Tableau</a>.',
+};
+const EN_LONG = {
+  "delall.title": "Delete all your data?",
+  "delall.what.local": "You are about to delete <b>all your programs, results and settings</b> saved in this browser, including your language choice and your agreement to the Terms &amp; conditions (you'll be asked to agree again).",
+  "delall.what.db": "You are about to delete <b>your own data</b>: the feedback you sent from this page and the settings saved in this browser, including your language choice and your agreement to the Terms &amp; conditions (you'll be asked to agree again). Programs and results in the shared team workspace belong to the team and are not deleted here: delete them one by one with Delete program, if that's yours to decide.",
+  "delall.ack": "I understand my data will be permanently deleted and can't be recovered. I accept full responsibility for deleting it. I agree that Vendor Ramp Tracker and its developer are not responsible for any loss of data, and I give up any right to make a claim or bring a lawsuit against them over it, to the fullest extent the law allows.",
+  "delall.final": "Are you sure? This can't be undone, and there will be no way to get your data back.",
+  "priv.delall.local": "Deletes every program, result and setting this app saved for you in this browser, after two warnings.",
+  "priv.delall.db": "Deletes the feedback you sent and the settings saved in this browser, after two warnings. Programs in the shared workspace belong to the team.",
+  'tc.h.vendors': 'Working with vendor teams',
+  'tc.vendors': 'The app is designed to manage a vendor relationship at the contract and team level. It does not ask you to direct, schedule, coach, evaluate or discipline a vendor\'s workers, and you agree not to use it to do so. Labor and co-employment rules differ by country; check with your legal team before changing how you work with a vendor.',
+  'vw.why': 'You manage the agreement and the team\'s results. The vendor manages its people. Directing a vendor\'s workers as if they were your own staff can make your company look like their employer (co-employment or joint employment), with legal, tax and benefits risks for both companies.',
+  'vw.do1': 'Manage to the contract and to team-level results, like the metrics in this app.',
+  'vw.do2': 'Share feedback, data and examples with the vendor\'s management, and let their leaders coach their own people.',
+  'vw.do3': 'Provide what the agreement says: tools, system access, guidelines, forecasts and clear requirements.',
+  'vw.dont1': 'Assign, schedule, supervise, coach, evaluate or discipline individual vendor workers, or give them day-to-day direction.',
+  'vw.dont2': 'Hire, fire or set pay for vendor workers, or decide who works on your account, except as the contract allows.',
+  'vw.dont3': 'Treat them like your employees (titles, badges, benefits, internal events or performance reviews) unless your contract and legal team allow it.',
+  'vw.law': 'Rules differ by country. For example, in the United States the joint-employer standard looks at whether a company controls workers\' essential terms of employment, and in Mexico the 2021 outsourcing reform limits subcontracting to specialized services registered with the Labor Ministry (REPSE). This is general guidance, not legal advice: check with your legal and procurement teams.',
+  'vw.plan': 'We manage the agreement and team results; the vendor manages its people. Raise these points with the vendor\'s leaders, not with individual agents.',
+  'tc.date': '12 November 2026',
+  'tc.accepted': 'You accepted these terms on {d}.',
+  'tc.see': 'Rules on use, responsibility and warranties are in the',
+  'tcnote.text': 'By using this app you agree to the <a href="#demo" data-action="terms">Terms</a> and <a href="#demo" data-action="privacy">Privacy notice</a>.',
+  'fb.agree': 'By sending, you agree to the <a href="#demo" data-action="terms">Terms</a>.', 'fb.comment.ph': 'What works, what is missing, or what you would change',
+  'tc.agree.shared': 'This program is saved in this page\'s shared workspace. By creating it you agree to the',
+  'tc.summary': '<b>In short:</b> the app is free and provided as is. Plans are unique to each person, manager and company, and do not guarantee results without proper monitoring. You are responsible for your data, and the app and its developer are not liable for any loss of data.',
+  'tc.agree.err': 'Agree to the Terms & conditions to create the program.',
+  'tc.h.accept': 'Acceptance', 'tc.accept': "By using Vendor Ramp Tracker you agree to these terms. If you don't agree, don't use the app.",
+  'tc.h.what': 'What the app is', 'tc.what': 'A tool to set up, track and review 90-day proficiency plans for vendor teams. It is a portfolio project by Karen Tinoco and is provided free of charge.',
+  'tc.h.results': 'Plans are unique; no guarantee of success',
+  'tc.h.advice': 'Not professional advice', 'tc.advice': 'The app does not provide legal, HR, employment, financial or contractual advice. Decisions about vendors, contracts, staffing or people remain yours and your company\'s.',
+  'tc.h.resp': 'Your responsibilities', 'tc.resp': "You are responsible for the accuracy of the data you enter, for having the right to use it, and for following your company's policies and any data protection laws that apply. Don't enter personal or confidential information you are not allowed to share.",
+  'tc.h.data': 'Your data and deleting it',
+  'tc.h.liability': 'Limitation of liability', 'tc.liability': 'To the fullest extent permitted by law, the app and its developer are not liable for any direct, indirect, incidental or consequential loss, including lost data, lost profits or business decisions made using the app.',
+  'tc.h.waiver': 'Waiver of claims', 'tc.waiver': 'By using the app, and again when you confirm a deletion, you give up any claim or right to sue the app or its developer for loss of data, to the extent permitted by law.',
+  'tc.h.asis': 'Provided as is', 'tc.asis': 'The app is provided as is and as available, without warranties of any kind, to the extent permitted by law. It may change, be unavailable or stop being offered at any time.',
+  'tc.h.license': 'License and copyright', 'tc.license': '© 2026 Karen Tinoco. The app is licensed under PolyForm Noncommercial 1.0.0: free to use, share and adapt for non-commercial purposes, with credit. Commercial use requires written permission.',
+  'tc.h.feedback': 'Feedback', 'tc.feedback': "If you send feedback, you allow it to be used to improve the app, without obligation or payment. Feedback you send privately from the app is delivered to the app's developer (stored in the developer's Google account). Feedback you post as a GitHub issue is public.",
+  'tc.h.changes': 'Changes to these terms', 'tc.changes': 'These terms may be updated. The date at the top shows the latest version. If the terms change, the app shows a notice; continuing to use the app means you accept the updated terms.',
+  'tc.h.contact': 'Contact', 'tc.contact': 'Questions about these terms: use the Feedback tab.',
+  'terms.short': 'Guidance only: plans are unique to each person, manager and company, are based on the data entered, and do not guarantee results. Deleting data is permanent and your responsibility.',
+  'terms.h.results': 'No guarantee of results', 'terms.h.data': 'Your data is your responsibility', 'terms.h.asis': 'Provided as is',
+  'terms.results': 'Every plan is unique and tailored to the person, manager and company who set it up, based only on the data they enter. Scores, verdicts and suggestions are guidance, not advice. The app does not guarantee any success without proper monitoring of the journey and all the data relevant to it.',
+  'terms.data': 'You are responsible for the data you enter, export and delete. The app and its developer are not responsible for any loss of data, including data deleted on purpose or by clearing browser data. Before anything is deleted, the app asks you to acknowledge this twice. Delete all my data removes everything the app saved for you, including your acceptance of these terms. Export the CSVs regularly to keep your own copy.',
+  'terms.asis': 'The app is provided as is, without warranties of any kind, to the extent permitted by law.',
+  'Before you create this plan': 'Before you create this plan:',
+  'del.program.what': 'You are about to delete <b>{name}</b> and its {n} result(s).', 'del.entry.what': 'You are about to delete the result <b>{name}</b>.',
+  'del.permanent': "This is permanent and can't be undone.", 'del.shared': 'It will be deleted for everyone on the team.',
+  'del.export': 'If you want to keep a copy, export the CSVs before you continue.',
+  'del.ack': 'I understand that deleted data cannot be recovered. I acknowledge that Vendor Ramp Tracker and its developer are not responsible for any loss of data, and I give up any claim or right to sue them for that loss, to the extent permitted by law.',
+  'del.final': 'Are you sure? {what} There will be no way to get it back.', 'del.final2': 'This is your last chance to keep this data.',
+  'fb.intro': 'Help make Vendor Ramp Tracker better. Your feedback is used to plan future versions: what works, what is missing, and what would make the app more useful for your vendor reviews.',
+  'fb.db.note': "Your feedback is saved privately for the app's owner. Other people who use the app can't see it.",
+  'fb.local.note': "Sending opens the feedback form on my website in a new tab. You can also copy your feedback and share it another way.",
+  'fb.db.note.owner': "Your feedback is delivered privately to the app's developer (stored in the developer's Google account) and also saved privately for the app's owner. Other people who use the app can't see it.",
+  'fb.local.note.owner': "Send feedback delivers it privately to the app's developer (stored in the developer's Google account). Other people who use the app can't see it. You can also copy it, or send it through the form on my website.",
+  'fb.thanks': 'Thank you for your feedback. It is reviewed to plan the next versions of the app.',
+  'fb.empty': 'Choose a rating or write a comment before sending.',
+  'fb.failed': "Your feedback wasn't sent. Check your connection and try again.",
+  'pm.local.lead': "Your programs are private to you. This site has no database or accounts, so other people who use the app can't see what you enter, and neither can the app's owner.",
+  'pm.db.lead': 'Programs on this page are shared with your team. Everyone the owner gives access to sees the same programs and results.',
+  'pm.local.now': 'your programs are saved in this browser only.', 'pm.db.now': "your programs are saving to this page's shared team workspace.",
+  'pm.h.saved': 'Where your work is saved', 'pm.h.claude': 'When your data goes to Claude', 'pm.h.export': 'Export for Tableau', 'pm.h.delete': 'Deleting a program',
+  'pm.claude': "Never. The app doesn't send your programs or results to Claude or any other AI service. All scoring runs in your browser.",
+  'pm.local.security': 'There are no accounts or passwords, and the app never asks for login details. It uses no cookies or advertising trackers. The site is served over HTTPS.',
+  'pm.db.security': 'Access is controlled by the claude.ai Share menu: only invited people can open the page, and their access level decides whether they can change data. No app cookies or advertising trackers. The page is served over HTTPS.',
+  'pm.tip': 'Describe vendor teams by role or site, never by agent name, and leave out individual results, health, financial or other personal details. The vendor manages its people; the scoring works at team level.',
+  'sec.h.access': 'Access', 'sec.h.track': 'Tracking', 'sec.h.conn': 'Connection', 'sec.h.device': 'Shared computers', 'sec.h.delete': 'Deleting data', 'sec.h.files': 'Exported files',
+  'sec.local.access': 'There are no accounts or passwords. The app never asks for login details.',
+  'sec.db.access': "Access is controlled by the claude.ai Share menu. Only people the owner invites can open the page, and their access level decides whether they can change data.",
+  'sec.track': 'The app uses no cookies, analytics or advertising trackers.',
+  'sec.local.conn': "The site is served over HTTPS, and the app's code runs only in your browser.",
+  'sec.db.conn': 'The page is served over HTTPS by claude.ai.',
+  'sec.local.device': 'Anyone who uses the same browser profile can open the app and see the saved programs. On a shared computer, export your CSVs and clear the browser data when you finish.',
+  'sec.db.device': 'Anyone signed in to your claude.ai account on a device can see the workspace. Sign out on shared computers.',
+  'sec.local.delete': 'Delete program removes a program and all its results from this browser right away. Delete all my data, in this panel, removes every program, result and setting after two warnings.',
+  'sec.db.delete': 'Delete program removes a program and all its results from the shared workspace, for everyone.',
+  'sec.files': "CSV files are plain text. Store and share them according to your company's data policy.",
+  'priv.local.intro': 'Everything you enter stays in your own web browser. This site has no database and no accounts, so nobody else, including the author, can see your programs or results.',
+  'priv.db.intro': 'This version uses a shared team workspace. Everyone the owner gives access to sees the same programs and results.',
+  'priv.h.save': 'Saving', 'priv.h.who': 'Who can see it', 'priv.h.ai': 'No AI', 'priv.h.export': 'Export', 'priv.h.share': 'Sharing the link', 'priv.h.host': 'Hosting', 'priv.h.tip': 'Good practice',
+  'priv.h.feedback': 'Feedback', 'priv.feedback': "Feedback you send with Send feedback is delivered privately to the app's developer and stored in the developer's Google account. Only what you type into the feedback form is sent.",
+  'priv.h.visits': 'Visits', 'priv.visits': 'Visits are counted with GoatCounter, which uses no cookies and does not collect personal data.',
+  'priv.local.save': 'Programs and results are saved when you click Create program, Save changes or Save results. They stay in this browser on this computer. Another device or browser will not see them, and clearing your browser data deletes them. Export the CSVs if you want a copy.',
+  'priv.local.who': 'Only you, in this browser. Nothing is sent to a server.',
+  'priv.db.save': "Programs and results are saved when you click Create program, Save changes or Save results, to this page's database. It is tied to claude.ai accounts, so everyone sees the same data on any device.",
+  'priv.db.who': 'People with Contributor access or higher can add, edit and delete programs and results. People with view access can only read. Anyone without access cannot open the page.',
+  'priv.ai': 'The app does not send your data to Claude or any other AI service. All scoring runs in your browser.',
+  'priv.export': 'CSV files download to your own device, or are copied to your clipboard. They are not stored anywhere else.',
+  'priv.local.share': 'Sharing the link gives people the app, not your data. Each person starts with the sample vendor and their own programs.',
+  'priv.db.share': 'Anyone the owner gives access to sees the same programs. The sample vendor is built into the page and is never saved.',
+  'priv.host': 'The site loads its fonts from Google Fonts{gh}. Like any website, these services receive standard request details such as your IP address. They never receive what you type.',
+  'priv.host.gh': ' and is hosted on Netlify',
+  'priv.tip': 'Log team-level metrics only. Don\'t enter names, individual results, performance reviews or health information about vendor agents: the vendor manages its people.',
+  'priv.switch': 'If you need a private space for each person, or a shared team workspace on the public site, the author can change how data is stored.',
+  'foot.by': 'Vendor Ramp Tracker by Karen Tinoco. Designed and directed by the author; implemented with Claude Code as an AI pair programmer. All sample vendor data is simulated. Northwind BPO is a fictional company; not affiliated with any real vendor.',
+  'foot.short': '© 2026 Karen Tinoco. PolyForm Noncommercial 1.0.0. Commercial use by permission only.',
+  'foot.copy': '© 2026 Karen Tinoco. Licensed under <a href="LICENSE.txt">PolyForm Noncommercial 1.0.0</a>: free to use, share and adapt for non-commercial purposes, with credit. Commercial use by permission only.',
+  'hero.lede': 'A 90-day proficiency console for outsourced teams. When you hire a vendor the trust is already there; the work is building a partnership strong enough to drive results. Anyone can choose the metrics that matter, log results, and see in plain language where the vendor\'s leaders should focus, what support the team needs from you under the agreement, and when they are ready at day 90.',
+  'demo.notice': '<b>Interactive demo with a sample vendor.</b> Northwind BPO is ramping a Tier 1 voice team. Press play to replay their first 98 days and watch the targets step up at days 30, 60 and 90, the partnership plan change, and the day-90 verdict land. All numbers are example data, scored by the same rules as real programs.',
+  'coach.quality': 'Ask the vendor lead to run weekly calibration and QA reviews with their team, and share the QA findings with them.',
+  'coach.speed': 'Ask the vendor lead to pair newer agents with their top performers on process shortcuts and tool use.',
+  'coach.cx': 'Share low-rated contacts with the vendor lead so their team leads can coach on resolution and tone.',
+  'coach.productivity': 'Once blockers are cleared, ask the vendor lead for their plan to improve workflow and pacing.',
+  'coach.compliance': 'Share policy updates with the vendor lead and ask them to refresh training and run adherence check-ins with their team.',
+  'coach.revenue': 'Share the offer details and top-converting examples with the vendor lead, and ask them to run role-plays with their team.',
+  'coach.custom': 'Agree one action, owned by the vendor\'s side, with the vendor lead.',
+  'help.quality': 'Share clearer guidelines, examples of good work and fast answers to policy questions.',
+  'help.speed': 'Check tools, system access and process steps on our side that slow them down.',
+  'help.cx': 'Share customer feedback and escalation paths, and keep the knowledge base current.',
+  'help.productivity': 'Share volume forecasts, confirm the staffing plan and remove access blockers.',
+  'help.compliance': 'Confirm policies are documented and changes are communicated in time.',
+  'help.revenue': 'Review the offers, pricing tools and lead quality we provide.',
+  'help.custom': 'Ask the vendor lead what they need from us to reach the goal.',
+  '{name} phase cap': '{name} phase',
+  'ramp.help': 'The goal is full proficiency. The ramp sets each checkpoint\'s target as a share of that goal. For "lower is better" metrics, the early targets are allowed to be higher.',
+  'rule.day90': 'Day 90 rule: a team is <b>proficient</b> when its weighted score for days 61–90 is at least 100% and no metric is below 90% of target.',
+  'csv.note': 'CSV columns and values stay in English so the Tableau fields are the same in either language.',
+  'tab.1': 'In Tableau, choose <b>Connect › Text file</b> and open <code>vendor_results.csv</code>. Add <code>vendor_ramp_targets.csv</code> to the canvas.',
+  'tab.2': 'Relate the two on <code>program_id</code>, <code>metric_id</code> and <code>phase</code>.', 'tab.3': 'Create these calculated fields:',
+  'tab.4': '<b>Scorecard:</b> Vendor and Metric on Rows, Phase on Columns, AVG(Attainment) as text, colored by Status.',
+  'tab.5': '<b>Ramp curve:</b> Day Number on Columns, Actual Value on Rows, with Target Value as a dual axis drawn as a step line. Filter to one metric.',
+  'tab.6': '<b>Leaderboard:</b> Vendor on Rows, weighted score as a bar, with a reference line at 100%.',
+  'tab.7': 'Add filters for Vendor, Work Type and Focus Area, then put the three sheets on a dashboard.',
+  'sf.intro': 'CSV export works today. For a feed that refreshes on its own, store the same three records in Salesforce and point Tableau at them. Tableau is a Salesforce product, so the connector is built in.',
+  'sf.1': '<b>Ramp_Program__c</b>: vendor (lookup to Account), team, owner, start date, ramp % for days 30, 60 and 90.',
+  'sf.2': '<b>Ramp_Metric__c</b> (child of the program): name, unit, direction, goal, weight, focus area.',
+  'sf.3': '<b>Metric_Result__c</b> (child of the metric): date, value, note. Formula fields for day number and phase.',
+  'sf.4': 'Rebuild this guided setup as a Screen Flow so anyone can create a program the same way. Then connect Tableau with <b>Connect › Salesforce</b> and use the calculations on the left. You can also bulk-load these CSVs into the objects with Data Loader.',
+  'col.day': 'Days since day 1 of the program (day 1 = start date)', 'col.pct': 'Share of the goal expected in that phase',
+  'col.target': 'The goal adjusted by the ramp %. For lower-is-better metrics it is goal ÷ ramp %.', 'col.att': 'Actual vs target, where 100 = at target (capped at 150 for lower-is-better)',
+  'doc.s1': 'Vendor, start date, type of work and priorities. The answers filter a library of metrics and recommend the ones that fit.',
+  'doc.s2': 'Use the suggested metrics or add your own. Each one gets a goal, a direction (higher or lower is better) and a weight from 1 to 3.',
+  'doc.s3': 'Gradual, steady or fast. The ramp sets each checkpoint\'s target as a share of the goal, for example 70%, 85% and 100% at days 30, 60 and 90.',
+  'doc.s4': 'Enter values daily or weekly. Each value is compared with the target for its phase. At or above target is on track, 90–99% is fine-tune (the vendor\'s leaders coach their team), and below 90% is needs support (vendor-led coaching plus the support we provide under the agreement).',
+  'doc.s5': 'The weighted score for days 61–90 decides proficiency. The team needs 100% or more overall, with no single metric below 90%.',
+  'doc.att': 'Higher is better: actual ÷ target. Lower is better: target ÷ actual. For lower-is-better metrics, early targets are looser (goal ÷ ramp %).',
+  'doc.ws': "Σ(weight × attainment) ÷ Σ weights. Each metric is capped at 120%, so one strong metric can't hide a weak one.",
+  'doc.ca': 'Metrics are grouped by area. Each area that is not on track shows what to ask the vendor\'s leaders to address and, when needed, the support we provide under the agreement: tools, access, guidelines or forecasts. Areas on track are strengths to share with the vendor.',
+  'doc.about': 'Built to make vendor onboarding reviews consistent and reusable across teams. The data exports as tidy CSV files for Tableau, and the data model maps directly onto Salesforce custom objects for a live feed. See the <a href="#demo" data-action="view" data-view="guide">Tableau export</a> tab.',
+};
+function T(s, vars) {
+  let out = LANG === 'es' && ES[s] != null ? ES[s] : (EN_LONG[s] ?? s);
+  if (vars) out = out.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  return out;
+}
+const UNIT_ES = { sec: 'seg', hrs: 'h' };
+const unitLabel = (u) => LANG === 'es' && UNIT_ES[u] ? UNIT_ES[u] : u;
+const DATE_LOCALE = () => LANG === 'es' ? 'es-MX' : 'en-US';
+
+// ---------- reference data ----------
+const ROLES = {
+  support: { label: 'Customer support', hint: 'Phone, chat, email or ticket queues' },
+  sales: { label: 'Sales', hint: 'Inbound or outbound selling, upsell' },
+  ops: { label: 'Operations / back office', hint: 'Processing, fulfillment, data work' },
+  collections: { label: 'Collections', hint: 'Recovery, payment arrangements' },
+  other: { label: 'Something else', hint: 'Start from general metrics and add your own' },
+};
+const FOCUS = { productivity: 'Productivity', quality: 'Quality', speed: 'Speed', cx: 'Customer experience', compliance: 'Compliance', revenue: 'Revenue' };
+const FOCUS_HINT = {
+  productivity: 'How much work gets done', quality: 'How accurate or correct the work is', speed: 'How fast work is completed',
+  cx: 'How customers rate the experience', compliance: 'Following schedule, policy and regulation', revenue: 'Money brought in or recovered',
+};
+const LIB = {
+  support: [
+    ['CSAT', '%', 'up', 90, 'cx'], ['Average handle time', 'sec', 'down', 360, 'speed'], ['First contact resolution', '%', 'up', 75, 'quality'],
+    ['QA score', '%', 'up', 92, 'quality'], ['Contacts per hour', '#', 'up', 8, 'productivity'], ['Schedule adherence', '%', 'up', 95, 'compliance'],
+    ['Transfer rate', '%', 'down', 8, 'quality'], ['NPS', 'pts', 'up', 45, 'cx'],
+  ],
+  sales: [
+    ['Conversion rate', '%', 'up', 12, 'revenue'], ['Revenue per rep', '$', 'up', 50000, 'revenue'], ['Calls per day', '#', 'up', 60, 'productivity'],
+    ['Average deal size', '$', 'up', 2500, 'revenue'], ['Pipeline created', '$', 'up', 100000, 'productivity'], ['Speed to lead', 'min', 'down', 15, 'speed'],
+    ['CRM data accuracy', '%', 'up', 95, 'compliance'], ['Call QA score', '%', 'up', 90, 'quality'],
+  ],
+  ops: [
+    ['Units per hour', '#', 'up', 40, 'productivity'], ['Error rate', '%', 'down', 2, 'quality'], ['On-time completion', '%', 'up', 97, 'speed'],
+    ['Cycle time', 'hrs', 'down', 24, 'speed'], ['SLA compliance', '%', 'up', 98, 'compliance'], ['Rework rate', '%', 'down', 3, 'quality'],
+    ['Internal customer rating', 'pts', 'up', 4.5, 'cx'],
+  ],
+  collections: [
+    ['Recovery rate', '%', 'up', 35, 'revenue'], ['Dollars collected', '$', 'up', 80000, 'revenue'], ['Promise-to-pay kept', '%', 'up', 70, 'quality'],
+    ['Right-party contacts per hour', '#', 'up', 4, 'productivity'], ['Compliance QA', '%', 'up', 98, 'compliance'], ['Complaint rate', '%', 'down', 0.5, 'cx'],
+  ],
+  other: [
+    ['Output per day', '#', 'up', 50, 'productivity'], ['Quality score', '%', 'up', 90, 'quality'], ['Turnaround time', 'hrs', 'down', 24, 'speed'],
+    ['Customer rating', 'pts', 'up', 4.5, 'cx'], ['Policy adherence', '%', 'up', 98, 'compliance'], ['Revenue influenced', '$', 'up', 25000, 'revenue'],
+  ],
+};
+const RAMPS = {
+  gradual: { label: 'Gradual', hint: 'Complex work, long learning curve', pcts: [0.5, 0.75, 1] },
+  steady: { label: 'Steady', hint: 'Typical vendor onboarding', pcts: [0.7, 0.85, 1] },
+  fast: { label: 'Fast', hint: 'Experienced team, simple process', pcts: [0.85, 0.95, 1] },
+};
+const PHASES = [
+  { label: 'Days 1–30', name: 'Learn', start: 1, end: 30 },
+  { label: 'Days 31–60', name: 'Build', start: 31, end: 60 },
+  { label: 'Days 61–90', name: 'Perform', start: 61, end: 90 },
+  { label: 'Day 91+', name: 'Sustain', start: 91, end: Infinity },
+];
+const STATUS = { good: 'On track', warn: 'Fine-tune', bad: 'Needs support', none: 'No data' };
+
+// ---------- helpers ----------
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const DAY = 864e5;
+const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const parseISO = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+const addDays = (iso, n) => new Date(parseISO(iso) + n * DAY).toISOString().slice(0, 10);
+const dayNum = (start, date) => Math.floor((parseISO(date) - parseISO(start)) / DAY) + 1;
+const phaseIdx = (d) => d < 1 ? -1 : d <= 30 ? 0 : d <= 60 ? 1 : d <= 90 ? 2 : 3;
+const pctFor = (p, i) => i >= 0 && i < 3 ? p.ramp[i] : 1;
+const round = (v, dp = 2) => Math.round(v * 10 ** dp) / 10 ** dp;
+const targetVal = (m, pct) => m.dir === 'up' ? m.goal * pct : m.goal / pct;
+const attain = (m, v, pct) => {
+  const t = targetVal(m, pct);
+  if (m.dir === 'up') return t ? v / t : 0;
+  return v <= 0 ? 1.5 : Math.min(t / v, 1.5);
+};
+const statusOf = (a) => a == null ? 'none' : a >= 1 ? 'good' : a >= 0.9 ? 'warn' : 'bad';
+const pct = (a) => a == null ? '—' : Math.round(a * 100) + '%';
+const mName = (m) => T(m.name);
+const areaKey = (m) => FOCUS[m.focus] ? m.focus : 'custom';
+const ROLE_AREA = { support: 'cx', sales: 'revenue', ops: 'productivity', collections: 'compliance', other: 'custom' };
+const dv = (p, k) => p.demo ? T(p[k]) : p[k];
+function fmt(v, unit) {
+  if (v == null || isNaN(v)) return '—';
+  const n = Math.abs(v) >= 1000 ? Math.round(v).toLocaleString(DATE_LOCALE()) : (+v.toFixed(Math.abs(v) < 10 ? 2 : 1)).toLocaleString(DATE_LOCALE());
+  if (unit === '$') return '$' + n;
+  if (unit === '%') return n + '%';
+  if (unit === '#' || !unit) return n;
+  return n + ' ' + unitLabel(unit);
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 2600); }
+function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+
+// ---------- sample program (lives only in the page, never saved) ----------
+function buildDemo() {
+  const start = addDays(todayISO(), -74);
+  const ms = [
+    { id: 'm1', name: 'CSAT', unit: '%', dir: 'up', goal: 90, weight: 3, focus: 'cx', s: 0.74, e: 0.99 },
+    { id: 'm2', name: 'Average handle time', unit: 'sec', dir: 'down', goal: 360, weight: 2, focus: 'speed', s: 1.55, e: 1.03 },
+    { id: 'm3', name: 'QA score', unit: '%', dir: 'up', goal: 92, weight: 3, focus: 'quality', s: 0.72, e: 0.97 },
+    { id: 'm4', name: 'First contact resolution', unit: '%', dir: 'up', goal: 75, weight: 2, focus: 'quality', s: 0.6, e: 0.86 },
+    { id: 'm5', name: 'Contacts per hour', unit: '#', dir: 'up', goal: 8, weight: 1, focus: 'productivity', s: 0.6, e: 1.02 },
+  ];
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5);
+  const entries = [];
+  for (let d = 3; d <= 98; d += 4) {
+    const t = Math.min((d - 3) / 85, 1), ease = 1 - (1 - t) ** 1.6;
+    for (const m of ms) {
+      const f = m.s + (m.e - m.s) * ease + rnd() * 0.06;
+      entries.push({ id: 'd' + d + m.id, programId: 'demo', metricId: m.id, date: addDays(start, d - 1), value: round(m.goal * f, m.goal < 20 ? 2 : 1), note: '' });
+    }
+  }
+  return {
+    program: { id: 'demo', demo: true, vendor: 'Northwind BPO (sample)', team: 'Tier 1 voice — Manila', owner: 'Vendor manager', role: 'support',
+      focus: ['cx', 'quality', 'speed'], start, rampKey: 'steady', ramp: RAMPS.steady.pcts, metrics: ms.map(({ s, e, ...m }) => m) },
+    entries,
+  };
+}
+const DEMO = buildDemo();
+
+// ---------- store (shared db, falls back to this browser) ----------
+const store = {
+  mode: 'loading', programs: [], entries: [], canWrite: true, db: null,
+  async init() {
+    let db = null;
+    try { db = await window.claude?.use?.('db'); } catch { db = null; }
+    if (db) {
+      this.db = db; this.mode = 'db';
+      try { const u = await window.claude.use('user'); this.user = u; const c = u ? await u.can('data.write') : null; if (c === false) this.canWrite = false; } catch {}
+      let got = 0;
+      const ready = () => { if (++got === 2) render(); };
+      db.collection('programs').onSnapshot((s) => { this.programs = s.docs.map((d) => ({ id: d.id, ...d.data() })); got >= 2 ? render() : ready(); },
+        (e) => this.fail(e));
+      db.collection('entries').onSnapshot((s) => { this.entries = s.docs.map((d) => ({ id: d.id, ...d.data() })); got >= 2 ? render() : ready(); },
+        (e) => this.fail(e));
+    } else {
+      this.mode = 'local';
+      this.programs = lsGet('vrt.programs', []); this.entries = lsGet('vrt.entries', []);
+      render();
+    }
+  },
+  fail(e) { if (e && e.code === 'revoked') { this.canWrite = false; render(); } },
+  persistLocal() { lsSet('vrt.programs', this.programs); lsSet('vrt.entries', this.entries); },
+  async saveProgram(p) {
+    const { id, ...data } = p;
+    data.updatedAt = new Date().toISOString();
+    if (this.mode === 'db') return this.db.doc('programs/' + id).set(data);
+    const i = this.programs.findIndex((x) => x.id === id);
+    i >= 0 ? (this.programs[i] = { id, ...data }) : this.programs.push({ id, ...data });
+    this.persistLocal(); render();
+  },
+  async addEntries(list) {
+    if (this.mode === 'db') { for (const e of list) await this.db.collection('entries').add(e); return; }
+    for (const e of list) this.entries.push({ id: uid(), ...e });
+    this.persistLocal(); render();
+  },
+  async deleteEntry(id) {
+    if (this.mode === 'db') return this.db.doc('entries/' + id).delete();
+    this.entries = this.entries.filter((e) => e.id !== id); this.persistLocal(); render();
+  },
+  async addFeedback(data) {
+    const id = await this.user?.id?.();
+    if (!id) throw { code: 'no_user' };
+    return this.db.collection('feedback/' + id + '/items').add(data);
+  },
+  async deleteAll() {
+    if (this.mode === 'db') {
+      const id = await this.user?.id?.();
+      if (id) { const snap = await this.db.collection('feedback/' + id + '/items').get(); for (const d of snap.docs) await this.db.doc('feedback/' + id + '/items/' + d.id).delete(); }
+    } else { this.programs = []; this.entries = []; }
+    this.clearLocal();
+  },
+  clearLocal() { try { Object.keys(localStorage).filter((k) => k.startsWith('vrt.')).forEach((k) => localStorage.removeItem(k)); } catch {} },
+  async deleteProgram(id) {
+    const mine = this.entries.filter((e) => e.programId === id);
+    if (this.mode === 'db') { for (const e of mine) await this.db.doc('entries/' + e.id).delete(); return this.db.doc('programs/' + id).delete(); }
+    this.programs = this.programs.filter((p) => p.id !== id); this.entries = this.entries.filter((e) => e.programId !== id);
+    this.persistLocal(); render();
+  },
+};
+
+// ---------- ui state ----------
+const ui = { demoDay: 75, playing: null, view: lsGet('vrt.view', 'program'), progId: lsGet('vrt.prog', null), metricId: null, armed: null, wz: null, exportText: '' };
+const allPrograms = () => [...store.programs.slice().sort((a, b) => (a.vendor || '').localeCompare(b.vendor || '')), DEMO.program];
+const getProgram = (id) => id === 'demo' ? DEMO.program : store.programs.find((p) => p.id === id);
+const entriesFor = (p) => p.demo ? DEMO.entries.filter((e) => dayNum(p.start, e.date) <= ui.demoDay) : store.entries.filter((e) => e.programId === p.id);
+
+// ---------- assessment ----------
+function assess(p) {
+  const ents = entriesFor(p);
+  const today = p.demo ? ui.demoDay : dayNum(p.start, todayISO());
+  const curPhase = Math.max(0, phaseIdx(today));
+  const metrics = p.metrics.map((m) => {
+    const me = ents.filter((e) => e.metricId === m.id).map((e) => ({ ...e, day: dayNum(p.start, e.date) })).sort((a, b) => a.date.localeCompare(b.date));
+    const phases = PHASES.map((ph, i) => {
+      const vals = me.filter((e) => e.day >= ph.start && e.day <= ph.end).map((e) => +e.value);
+      const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+      const target = targetVal(m, pctFor(p, i));
+      const a = avg == null ? null : attain(m, avg, pctFor(p, i));
+      return { avg, target, att: a, n: vals.length };
+    });
+    const latest = me.length ? me[me.length - 1] : null;
+    return { m, entries: me, phases, latest, cur: phases[curPhase] };
+  });
+  const phaseScore = (i) => {
+    let w = 0, s = 0, min = Infinity, covered = 0;
+    for (const r of metrics) { const a = r.phases[i].att; if (a == null) continue; covered++; w += r.m.weight; s += r.m.weight * Math.min(a, 1.2); min = Math.min(min, a); }
+    return w ? { score: s / w, min, covered } : { score: null, min: null, covered: 0 };
+  };
+  const scores = [0, 1, 2, 3].map(phaseScore);
+  const cur = scores[curPhase];
+  let verdict;
+  const final = scores[2];
+  if (today > 90 && final.score != null) {
+    verdict = final.score >= 1 && final.min >= 0.9 ? { s: 'good', t: T('Proficient at day 90') } : final.score >= 0.9 ? { s: 'warn', t: T('Nearly there: vendor-led targeted coaching') } : { s: 'bad', t: T('Extend the ramp with a joint support plan') };
+  } else if (cur.score == null) verdict = { s: 'none', t: today < 1 ? T('Starts {d}', { d: p.start }) : T('Waiting for data') };
+  else verdict = cur.score >= 1 && cur.min >= 0.9 ? { s: 'good', t: T('On pace for proficiency') } : cur.score >= 0.9 ? { s: 'warn', t: T('Vendor-led coaching in a few areas') } : { s: 'bad', t: T('Needs joint support') };
+  return { today, curPhase, metrics, scores, cur, verdict };
+}
+
+// ---------- rendering ----------
+let docsKey = '';
+function privacyHtml() {
+  const shared = store.mode === 'db' || (store.mode === 'loading' && !!window.claude);
+  const k = shared ? 'db' : 'local';
+  const host = T('priv.host', { gh: window.claude ? '' : T('priv.host.gh') });
+  const sections = [
+    ['pm.h.saved', T('priv.' + k + '.save')],
+    ['pm.h.claude', T('pm.claude')],
+    ['pm.h.export', T('priv.export')],
+    ['priv.h.share', T('priv.' + k + '.share')],
+    ['pm.h.delete', T('sec.' + k + '.delete')],
+    ['Security', T('pm.' + k + '.security')],
+    ['sec.h.device', T('sec.' + k + '.device')],
+    ['priv.h.host', host],
+    ...(FEEDBACK_ENDPOINT ? [['priv.h.feedback', T('priv.feedback')]] : []),
+    ['priv.h.visits', T('priv.visits')],
+    ['priv.h.tip', T('pm.tip')],
+    ['Working with vendors the right way', T('vw.why') + ' ' + T('vw.law')],
+  ];
+  return `<h1 id="privTitle">${T('Privacy & security')}</h1>
+    <div class="pm-lead ${shared ? 'shared' : ''}">${T('pm.' + k + '.lead')}</div>
+    <div class="pm-now"><b>${T('Right now:')}</b> ${T('pm.' + k + '.now')}</div>
+    ${sections.map(([h, b]) => `<h2>${T(h)}</h2><p>${b}</p>`).join('')}
+    <div class="pm-delall"><h2>${T('Delete all my data')}</h2><p>${T(shared ? 'priv.delall.db' : 'priv.delall.local')}</p><button class="btn danger" data-action="delAll">${T('Delete all my data')}</button></div>
+    <p class="muted pm-switch">${T('priv.switch')}</p>
+    <p class="pm-switch">${T('tc.see')} <a href="#demo" data-action="terms">${T('Terms & conditions')}</a></p>
+    <div class="pm-foot"><button class="btn navy" data-action="modalClose">${T('Close')}</button></div>`;
+}
+let lastFocus = null;
+const isShared = () => store.mode === 'db' || (store.mode === 'loading' && !!window.claude);
+function modalHtml() {
+  const m = ui.modal;
+  if (!m) return '';
+  if (m.type === 'privacy') return privacyHtml();
+  if (m.type === 'delete') return deleteHtml(m);
+  if (m.type === 'feedback') return feedbackHtml();
+  if (m.type === 'terms') return termsHtml();
+  return '';
+}
+function renderModal() { if (ui.modal) $('#privBox').innerHTML = modalHtml(); }
+function openModal(m) {
+  if ($('#privModal').hidden) lastFocus = document.activeElement;
+  ui.modal = m; renderModal();
+  $('#privModal').hidden = false; document.body.style.overflow = 'hidden';
+  $('#tabPrivacy').setAttribute('aria-pressed', m.type === 'privacy');
+  $('#tabFeedback').setAttribute('aria-pressed', m.type === 'feedback');
+  $('#tabTerms').setAttribute('aria-pressed', m.type === 'terms');
+  $('#privBox').scrollTop = 0; $('#privBox').focus();
+  if (m.scrollTo) { const t = document.getElementById(m.scrollTo); if (t) t.scrollIntoView(); }
+}
+function closeModal() {
+  ui.modal = null;
+  $('#privModal').hidden = true; document.body.style.overflow = '';
+  $('#tabPrivacy').setAttribute('aria-pressed', 'false');
+  $('#tabFeedback').setAttribute('aria-pressed', 'false');
+  $('#tabTerms').setAttribute('aria-pressed', 'false');
+  lastFocus?.focus?.();
+}
+const openPrivacy = (scrollTo) => openModal({ type: 'privacy', scrollTo });
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !$('#privModal').hidden) closeModal(); });
+$('#privModal').addEventListener('click', (ev) => { if (ev.target.id === 'privModal') closeModal(); });
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+document.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Tab') return;
+  const box = !$('#privModal').hidden ? $('#privBox') : null;
+  if (!box) return;
+  const f = [...box.querySelectorAll(FOCUSABLE)].filter((x) => x.getClientRects().length);
+  const cur = document.activeElement;
+  if (!f.length) { ev.preventDefault(); box.focus(); return; }
+  const first = f[0], last = f[f.length - 1];
+  if (ev.shiftKey && (cur === first || cur === box || !box.contains(cur))) { ev.preventDefault(); last.focus(); }
+  else if (!ev.shiftKey && (cur === last || !box.contains(cur))) { ev.preventDefault(); first.focus(); }
+});
+
+// terms & conditions
+// Bump TC_VERSION when the terms change: everyone sees the (non-blocking) terms notice again.
+const TC_VERSION = '2026-11-12';
+const TC_KEY = 'vrt.terms.acceptance';
+let tcMem = null; // this visit only, for browsers that block storage
+function storedAcceptance() {
+  try { const v = JSON.parse(localStorage.getItem(TC_KEY) || 'null'); return v && v.version === TC_VERSION && v.acceptedAt ? v : null; } catch { return null; }
+}
+const acceptance = () => storedAcceptance() || (tcMem && tcMem.version === TC_VERSION ? tcMem : null);
+const termsAgreed = () => !!acceptance();
+function agreeTerms() {
+  const rec = { version: TC_VERSION, acceptedAt: new Date().toISOString() };
+  tcMem = rec;
+  try { localStorage.setItem(TC_KEY, JSON.stringify(rec)); localStorage.removeItem('vrt.terms'); } catch {}
+}
+function storageOk() { try { const k = 'vrt.__probe'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return true; } catch { return false; } }
+const acceptedOn = () => { const a = acceptance(); const d = a && new Date(a.acceptedAt); return d && !isNaN(d) ? d.toLocaleDateString(DATE_LOCALE(), { year: 'numeric', month: 'long', day: 'numeric' }) : ''; };
+const TC_SECTIONS = ['accept', 'what', 'results', 'advice', 'vendors', 'resp', 'data', 'liability', 'waiver', 'asis', 'license', 'feedback', 'changes', 'contact'];
+const TC_BODY = { results: 'terms.results', data: 'terms.data' };
+function termsHtml() {
+  const on = acceptedOn();
+  return `<h1 id="privTitle">${T('Terms & conditions')}</h1>
+    <p class="muted">${T('Last updated: {d}', { d: T('tc.date') })}</p>
+    ${on ? `<p class="tc-accepted">${T('tc.accepted', { d: esc(on) })}</p>` : ''}
+    <div class="pm-now">${T('tc.summary')}</div>
+    <ol class="tc">${TC_SECTIONS.map((k) => `<li><h2>${T('tc.h.' + k)}</h2><p>${T(TC_BODY[k] || 'tc.' + k)}</p></li>`).join('')}</ol>
+    <div class="pm-foot"><button class="btn navy" data-action="modalClose">${T('Close')}</button></div>`;
+}
+
+// terms notice: one dismissible line; using the app counts as acceptance
+function renderTcNote() {
+  const n = $('#tcNote'), show = !termsAgreed();
+  $('#tcNoteText').innerHTML = T('tcnote.text'); n.querySelector('button').textContent = T('OK');
+  n.hidden = !show; document.body.classList.toggle('has-note', show);
+}
+
+// two-step delete confirmation
+function deleteHtml(m) {
+  if (m.kind === 'all') {
+    const what = T(isShared() ? 'delall.what.db' : 'delall.what.local');
+    if (m.step === 1) return `<h1 id="privTitle">${T('delall.title')}</h1>
+    <p class="eyebrow pm-step">${T('Warning 1 of 2')}</p>
+    <div class="pm-warn">${what} ${T('del.permanent')}</div>
+    <p>${T('del.export')}</p>
+    <div class="pm-foot"><button class="btn" data-action="delExport">${T('Export a copy first')}</button><button class="btn primary" data-action="modalClose">${T('Keep my data')}</button>
+      <button class="btn danger armed" data-action="delNext">${T('Continue')}</button></div>`;
+    return `<h1 id="privTitle">${T('Final warning')}</h1>
+    <p class="eyebrow pm-step">${T('Warning 2 of 2')}</p>
+    <div class="pm-warn">${T('delall.final')}</div>
+    <label class="ack"><input type="checkbox" id="delAck2" ${m.ack2 ? 'checked' : ''}><span>${T('delall.ack')}</span></label>
+    <div class="pm-foot"><button class="btn primary" data-action="modalClose">${T('Keep my data')}</button>
+      <button class="btn danger armed" id="delGo" data-action="delConfirm" ${m.ack2 ? '' : 'disabled'}>${T('Delete permanently')}</button></div>`;
+  }
+  const what = m.kind === 'program' ? T('del.program.what', { name: esc(m.label), n: m.count }) : T('del.entry.what', { name: esc(m.label) });
+  if (m.step === 1) return `<h1 id="privTitle">${m.kind === 'program' ? T('Delete this program?') : T('Delete this result?')}</h1>
+    <p class="eyebrow pm-step">${T('Warning 1 of 2')}</p>
+    <div class="pm-warn">${what} ${T('del.permanent')}${isShared() ? ' ' + T('del.shared') : ''}</div>
+    <p>${T('del.export')}</p>
+    <label class="ack"><input type="checkbox" id="delAck" ${m.ack ? 'checked' : ''}><span>${T('del.ack')}</span></label>
+    <div class="pm-foot"><button class="btn" data-action="delExport">${T('Export a copy first')}</button><button class="btn" data-action="modalClose">${T('Cancel')}</button>
+      <button class="btn danger armed" id="delNext" data-action="delNext" ${m.ack ? '' : 'disabled'}>${T('Continue')}</button></div>`;
+  return `<h1 id="privTitle">${T('Final warning')}</h1>
+    <p class="eyebrow pm-step">${T('Warning 2 of 2')}</p>
+    <div class="pm-warn">${T('del.final', { what })}</div>
+    <p>${T('del.final2')}</p>
+    <div class="pm-foot"><button class="btn primary" data-action="modalClose">${T('Keep my data')}</button>
+      <button class="btn danger armed" data-action="delConfirm">${T('Delete permanently')}</button></div>`;
+}
+
+// feedback
+function fbState() { return (ui.fb ||= { rating: 0, comment: '', contact: '', err: '', sent: false }); }
+function fbText() {
+  const f = fbState();
+  return `**Rating:** ${f.rating ? f.rating + '/5' : '-'}\n\n\n**Comments**\n${f.comment || '-'}\n\n**Contact:** ${f.contact || '-'}\n\n_Sent from Vendor Ramp Tracker (${LANG.toUpperCase()})_`;
+}
+const GH_ISSUES = 'https://karentinoco.com/#feedback';
+const fbUrl = () => GH_ISSUES + '?title=' + encodeURIComponent('Feedback: ' + (fbState().comment || 'Vendor Ramp Tracker').slice(0, 60)) + '&body=' + encodeURIComponent(fbText());
+const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxHYLwYatf0CjrD8Y2IO5rVQUmlQUi7X1NVVkAiU0Oi7VpmJZJicC5-5bs7cOYQsyrdrA/exec';  // private Google Apps Script web app (feedback inbox)
+async function sendFeedbackToOwner(payload) { // payload = {app, page, language, ...form fields, submitted}
+  if (!FEEDBACK_ENDPOINT) return false;
+  const body = JSON.stringify(payload);
+  try { const r = await fetch(FEEDBACK_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); return r.ok; }
+  catch (e) { try { await fetch(FEEDBACK_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); return true; } catch (e2) { return false; } }
+}
+const fbValid = () => { const f = fbState(); return f.rating || f.comment.trim(); };
+function feedbackHtml() {
+  const f = fbState(), shared = store.mode === 'db';
+  if (f.sent) return `<h1 id="privTitle">${T('Thank you')}</h1><div class="pm-lead">${T('fb.thanks')}</div>
+    <div class="pm-foot"><button class="btn navy" data-action="modalClose">${T('Close')}</button></div>`;
+  return `<h1 id="privTitle">${T('Share feedback')}</h1>
+    <p>${T('fb.intro')}</p>
+    <div class="fb">
+      <div><span class="fb-l">${T('How useful is the app for your vendor reviews?')}</span>
+        <div class="fb-rate" role="group">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="fb-n r${n}" data-action="fbRate" data-n="${n}" aria-pressed="${f.rating === n}">${n}</button>`).join('')}
+        <span class="muted fb-scale">${T('1 = not useful · 5 = very useful')}</span></div></div>
+      <label class="f">${T('Comments')} <span>${T('(optional)')}</span><textarea id="fb_comment" data-fb="comment" rows="3" placeholder="${esc(T('fb.comment.ph'))}">${esc(f.comment)}</textarea></label>
+      <label class="f">${T('Email, if you would like a reply')} <span>${T('(optional)')}</span><input type="email" id="fb_contact" data-fb="contact" value="${esc(f.contact)}" autocomplete="email"></label>
+    </div>
+    ${f.err ? `<p class="err" role="alert">${esc(f.err)}</p>` : ''}
+    <div class="pm-now">${T((shared ? 'fb.db.note' : 'fb.local.note') + (FEEDBACK_ENDPOINT ? '.owner' : ''))}</div>
+    <p class="muted fb-agree">${T('fb.agree')}</p>
+    ${shared ? '' : `<div class="fb-alt">${FEEDBACK_ENDPOINT ? `<span class="muted">${T('Other ways to send')}:</span>` : ''}<button class="btn" data-action="fbCopy">${T('Copy feedback')}</button><a class="btn" id="fbGh" data-action="fbGh" href="${esc(fbUrl())}" target="_blank" rel="noopener">${T('Send through my website')}</a></div>`}
+    <div class="pm-foot"><button class="btn" data-action="modalClose">${T('Cancel')}</button>${shared || FEEDBACK_ENDPOINT ? `<button class="btn primary" data-action="fbSend">${T('Send feedback')}</button>` : ''}</div>`;
+}
+function renderDocs() {
+  const key = LANG + store.mode;
+  if (key === docsKey) return;
+  docsKey = key;
+  const steps = [['Answer the setup questions', 'doc.s1'], ['Pick metrics and set goals', 'doc.s2'], ['Choose a ramp', 'doc.s3'], ['Log results', 'doc.s4'], ['Get the verdict', 'doc.s5']];
+  $('#docs').innerHTML = `
+    <p class="eyebrow">${T('How it scores')}</p>
+    <h2 class="docs-h">${T('From a few questions to a day-90 verdict')}</h2>
+    <ol class="flow">${steps.map(([h, b], i) => `<li class="fl${i + 1}"><small class="flow-n">${T('Step')} ${i + 1}</small><b>${T(h)}</b><span>${T(b)}</span></li>`).join('')}</ol>
+    <div class="docs-grid">
+      <div><h3>${T('Attainment')}</h3><p>${T('doc.att')}</p></div>
+      <div><h3>${T('Weighted score')}</h3><p>${T('doc.ws')}</p></div>
+      <div><h3>${T('Partnership plan')}</h3><p>${T('doc.ca')}</p></div>
+    </div>
+    <div class="vw" id="vendors">
+      <h3>${T('Working with vendors the right way')}</h3>
+      <p>${T('vw.why')}</p>
+      <div class="vw-cols">
+        <div class="vw-do"><b>${T('Do')}</b><ul><li>${T('vw.do1')}</li><li>${T('vw.do2')}</li><li>${T('vw.do3')}</li></ul></div>
+        <div class="vw-dont"><b>${T("Don't")}</b><ul><li>${T('vw.dont1')}</li><li>${T('vw.dont2')}</li><li>${T('vw.dont3')}</li></ul></div>
+      </div>
+      <p class="vw-law">${T('vw.law')}</p>
+    </div>
+    <p class="eyebrow" style="margin-top:36px">${T('About this project')}</p>
+    <p class="docs-p">${T('doc.about')}</p>`;
+}
+function renderStatic() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.innerHTML = T(el.dataset.t); });
+  $('#langEn').setAttribute('aria-pressed', LANG === 'en');
+  $('#langEs').setAttribute('aria-pressed', LANG === 'es');
+  docsKey = ''; renderDocs();
+}
+
+function render() {
+  const sel = $('#progSel');
+  const progs = allPrograms();
+  if (!getProgram(ui.progId)) ui.progId = store.programs[0]?.id || 'demo';
+  sel.innerHTML = progs.map((p) => `<option value="${esc(p.id)}" ${p.id === ui.progId ? 'selected' : ''}>${esc(dv(p, 'vendor'))}${p.team ? ' · ' + esc(dv(p, 'team')) : ''}</option>`).join('');
+  sel.hidden = ui.view === 'wizard' || ui.view === 'privacy';
+  const pool = store.programs.length ? store.programs : [DEMO.program];
+  const cnt = { good: 0, warn: 0, bad: 0, none: 0 };
+  pool.forEach((p) => cnt[assess(p).verdict.s]++);
+  const lbl = { good: 'on pace', warn: 'fine-tuning', bad: 'need support', none: 'waiting for data' };
+  $('#pills').innerHTML = ['bad', 'warn', 'good', 'none'].filter((k) => cnt[k]).map((k) => `<span class="pill ${k}">${cnt[k]} ${T(lbl[k])}</span>`).join('');
+  renderDocs();
+  $('#tabProgram').setAttribute('aria-pressed', ui.view === 'program');
+  $('#tabWizard').setAttribute('aria-pressed', ui.view === 'wizard');
+  $('#tabGuide').setAttribute('aria-pressed', ui.view === 'guide');
+  $('#tabPrivacy').setAttribute('aria-pressed', !$('#privModal').hidden);
+  lsSet('vrt.view', ui.view === 'wizard' ? 'program' : ui.view); lsSet('vrt.prog', ui.progId);
+  const app = $('#app');
+  if (store.mode === 'loading') { app.innerHTML = `<div class="card empty"><p class="muted">${T('Loading programs…')}</p></div>`; return; }
+  if (ui.view === 'wizard') app.innerHTML = renderWizard();
+  else if (ui.view === 'guide') app.innerHTML = renderGuide();
+  else app.innerHTML = renderProgram(getProgram(ui.progId));
+}
+
+function banner(p) {
+  const out = [];
+  if (store.mode === 'local') out.push(`<div class="notice warn">${T('Programs and results are saved in this browser only. Use Tableau export to share them or load them into Tableau.')}</div>`);
+  if (!store.canWrite && !p.demo) out.push(`<div class="notice warn">${T('You can view this tracker but not change it. Ask the owner for Contributor access to log results.')}</div>`);
+  if (p.demo) out.push(`<div class="notice" style="display:grid;gap:10px"><p>${T('demo.notice')} <a href="#how">${T('How it scores')}</a></p>
+    <div class="player"><button class="btn primary" data-action="play">${ui.playing ? T('Pause') : ui.demoDay >= 98 ? T('Replay from day 1') : T('Play the 90 days')}</button>
+      <input type="range" id="demoRange" min="1" max="98" value="${ui.demoDay}" aria-label="${T('Demo day')}">
+      <b class="num" style="min-width:70px">${T('Day {d}', { d: ui.demoDay })}</b>
+      <button class="btn" data-action="new">${T('Set up your own vendor')}</button></div></div>`);
+  return out.join('');
+}
+
+const AREA_ORDER = ['quality', 'speed', 'cx', 'productivity', 'compliance', 'revenue', 'custom'];
+const areaName = (k) => k === 'custom' ? T('Your metrics') : T(FOCUS[k]);
+function plan(p, A) {
+  if (A.today < 1) return '';
+  const rank = { bad: 2, warn: 1, good: 0 };
+  const areas = {};
+  for (const r of A.metrics) {
+    const st = statusOf(r.cur.att); if (st === 'none') continue;
+    const k = FOCUS[r.m.focus] ? r.m.focus : 'custom';
+    (areas[k] ||= { k, rows: [], level: 'good' }).rows.push({ r, st });
+    if (rank[st] > rank[areas[k].level]) areas[k].level = st;
+  }
+  const list = AREA_ORDER.filter((k) => areas[k]).map((k) => areas[k]);
+  if (!list.length) return '';
+  const focusRows = list.filter((a) => a.level !== 'good').sort((a, b) => rank[b.level] - rank[a.level]);
+  const strengths = list.filter((a) => a.level === 'good');
+  const mlist = (a) => a.rows.map(({ r, st }) => `<span class="pm ${st}">${esc(mName(r.m))} ${pct(r.cur.att)}</span>`).join('');
+  return `<section class="card plan ph${A.curPhase + 1}">
+    <header><h2>${T('Partnership plan')} · <span class="phn">${T('{name} phase', { name: T(PHASES[A.curPhase].name) })}</span></h2><span class="muted" style="font-size:.85rem">${T('What to raise with the vendor\'s leaders, and the support we provide under the agreement. Areas on track are listed as strengths.')}</span></header>
+    ${focusRows.length ? `<div class="tbl-wrap"><table class="plan-t"><thead><tr><th>${T('Area')}</th><th>${T('What we ask the vendor\'s leaders to address')}</th><th>${T('Support we provide under the agreement')}</th></tr></thead><tbody>
+      ${focusRows.map((a) => `<tr class="a-${a.k}"><td><div class="row" style="gap:8px;align-items:center"><b class="area"><i class="dot"></i>${areaName(a.k)}</b><span class="chip ${a.level}">${T(STATUS[a.level])}</span></div><div class="pms">${mlist(a)}</div></td>
+        <td>${T('coach.' + a.k)}</td><td>${a.level === 'bad' ? T('help.' + a.k) : '<span class="muted">—</span>'}</td></tr>`).join('')}
+    </tbody></table></div>` : `<p>${T('Every area is on track. Share the recognition with the vendor\'s leaders and keep the regular review cadence.')}</p>`}
+    <p class="vw-note">${T('vw.plan')} <a href="#vendors">${T('Working with vendors the right way')}</a></p>
+    ${strengths.length && focusRows.length ? `<p class="strengths"><b>${T('Strengths to share with the vendor')}:</b> ${strengths.map((a) => `<span class="a-${a.k}"><i class="dot"></i></span>${areaName(a.k)} (${a.rows.map(({ r }) => esc(mName(r.m)) + ' ' + pct(r.cur.att)).join(', ')})`).join(' · ')}</p>` : ''}
+  </section>`;
+}
+
+function spark(r, m) {
+  const vals = r.entries.slice(-12).map((e) => +e.value);
+  if (vals.length < 2) return '<span class="muted">—</span>';
+  const lo = Math.min(...vals), hi = Math.max(...vals), sp = hi - lo || 1;
+  const pts = vals.map((v, i) => [i / (vals.length - 1) * 86 + 2, 22 - ((v - lo) / sp) * 18]);
+  const good = m.dir === 'up' ? vals.at(-1) >= vals[0] : vals.at(-1) <= vals[0];
+  const c = good ? 'var(--good)' : 'var(--bad)';
+  return `<svg width="90" height="26" viewBox="0 0 90 26" aria-hidden="true"><polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="2.6" fill="${c}"/></svg>`;
+}
+
+function renderProgram(p) {
+  const A = assess(p);
+  if (!ui.metricId || !p.metrics.some((m) => m.id === ui.metricId)) ui.metricId = p.metrics[0]?.id;
+  const sel = A.metrics.find((r) => r.m.id === ui.metricId);
+  const d = A.today, ph = A.curPhase;
+  const markerLeft = Math.min(Math.max(d, 0), 90) / 90 * 100;
+  const phaseName = d < 1 ? T('Not started') : d > 90 ? T('Sustain (past day 90)') : T('{name} phase cap', { name: T(PHASES[ph].name) });
+  const ro = p.demo || !store.canWrite;
+  const dirTxt = (m) => m.dir === 'up' ? T('Higher is better') : T('Lower is better');
+
+  const scoreRows = A.metrics.map((r) => {
+    const st = statusOf(r.cur.att);
+    return `<tr class="click ${r.m.id === ui.metricId ? 'sel' : ''}" data-action="metric" data-id="${esc(r.m.id)}">
+      <td><div class="mname"><i class="dot a-${areaKey(r.m)}"></i>${esc(mName(r.m))}</div><div class="dir">${dirTxt(r.m)} · ${T('weight {w}', { w: r.m.weight })}</div></td>
+      <td class="n">${fmt(r.m.goal, r.m.unit)}</td>
+      <td class="n">${fmt(r.cur.target, r.m.unit)}</td>
+      <td class="n">${fmt(r.cur.avg, r.m.unit)}</td>
+      <td class="n">${r.latest ? fmt(+r.latest.value, r.m.unit) : '—'}</td>
+      <td class="n">${pct(r.cur.att)}</td>
+      <td><span class="chip ${st}">${T(STATUS[st])}</span></td>
+      <td>${spark(r, r.m)}</td></tr>`;
+  }).join('');
+
+  const heatRows = A.metrics.map((r) => `<tr><td class="mname"><i class="dot a-${areaKey(r.m)}"></i>${esc(mName(r.m))}</td>${r.phases.slice(0, 3).map((x, i) => {
+    const st = statusOf(x.att);
+    return `<td class="cell ${st}">${x.att == null ? (i > ph ? T('upcoming') : T('no data')) : pct(x.att)}<br><span style="font-size:.72rem">${fmt(x.avg, r.m.unit)} vs ${fmt(x.target, r.m.unit)}</span></td>`;
+  }).join('')}</tr>`).join('');
+
+  const cps = [0, 1, 2].map((i) => {
+    const s = A.scores[i];
+    const st = s.score == null ? 'none' : statusOf(s.score);
+    const label = s.score == null ? (i > ph || d < 1 ? T('Upcoming') : T('No data')) : pct(s.score);
+    return `<div class="cp p${i + 1}"><span class="eyebrow">${T('Day {d}', { d: (i + 1) * 30 })}</span><span class="v">${label}</span><span class="chip ${st}" style="justify-self:start">${s.score == null ? '—' : i === ph && d <= 90 ? T('In progress') : T(STATUS[st])}</span></div>`;
+  }).join('');
+
+  const recent = entriesFor(p).slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 25);
+  const mById = Object.fromEntries(p.metrics.map((m) => [m.id, m]));
+  const entryRows = recent.map((e) => {
+    const m = mById[e.metricId]; if (!m) return '';
+    const dn = dayNum(p.start, e.date), pi = phaseIdx(dn);
+    const a = pi < 0 ? null : attain(m, +e.value, pctFor(p, pi));
+    return `<tr><td class="n">${esc(e.date)}</td><td class="n">${dn}</td><td>${esc(mName(m))}</td><td class="n">${fmt(+e.value, m.unit)}</td><td class="n">${pct(a)}</td><td class="muted">${esc(e.note)}</td>
+      <td class="n">${ro ? '' : `<button class="btn ghost danger ${ui.armed === 'e' + e.id ? 'armed' : ''}" data-action="delEntry" data-id="${esc(e.id)}">${T('Delete')}</button>`}</td></tr>`;
+  }).join('');
+
+  return `${banner(p)}${plan(p, A)}
+  <section class="card">
+    <div class="summary">
+      <div>
+        <span class="eyebrow">${esc(T(ROLES[p.role]?.label || 'Vendor program'))} · ${T('started {d}', { d: esc(p.start) })}</span>
+        <h1>${esc(dv(p, 'vendor'))}</h1>
+        <div class="meta">${p.team ? `<span>${esc(dv(p, 'team'))}</span>` : ''}${p.owner ? `<span>${T('Owner: {o}', { o: esc(dv(p, 'owner')) })}</span>` : ''}<span>${T('{n} metrics', { n: p.metrics.length })}</span><span>${T('{r} ramp', { r: esc(T(RAMPS[p.rampKey]?.label || 'Custom')) })}</span></div>
+        <div class="timeline">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px"><b class="num">${T('Day {d}', { d: Math.max(d, 0) })}${d <= 90 ? T(' of 90') : ''}</b><span class="muted">${phaseName}</span></div>
+          <div class="tl-track">${PHASES.slice(0, 3).map((x, i) => `<div class="tl-seg p${i + 1} ${i < ph || d > 90 ? 'done' : i === ph && d >= 1 ? 'now' : ''}">${T(x.name)} · ${Math.round(p.ramp[i] * 100)}%</div>`).join('')}
+            <div class="tl-marker" style="left:calc(${markerLeft}% - 1.5px)" aria-hidden="true"></div></div>
+          <div class="tl-axis"><span>30</span><span>60</span><span>90</span></div>
+        </div>
+      </div>
+      <div class="scorebox v-${A.verdict.s}">
+        <span class="eyebrow">${d > 90 ? T('Day 90 proficiency score') : T('Current phase score')}</span>
+        <div class="row" style="align-items:center;gap:14px"><span class="bignum">${pct(d > 90 ? A.scores[2].score : A.cur.score)}</span><span class="chip ${A.verdict.s}">${esc(A.verdict.t)}</span></div>
+        <p class="muted" style="font-size:.85rem">${T("Weighted attainment against this phase's ramp target. 100% means every metric is at target.")}</p>
+        <div class="checkpoints">${cps}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+      <header><h2>${T('Metric review')}</h2><span class="muted" style="font-size:.85rem">${d < 1 ? T('Before start') : T(PHASES[ph].label)} · ${T('select a row to chart it')}</span></header>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>${T('Metric')}</th><th class="n">${T('Goal')}</th><th class="n">${T('Phase target')}</th><th class="n">${T('Phase avg')}</th><th class="n">${T('Latest')}</th><th class="n">${T('Attain.')}</th><th>${T('Status')}</th><th>${T('Trend')}</th></tr></thead>
+        <tbody>${scoreRows || `<tr><td colspan="8" class="muted">${T('No metrics yet.')}</td></tr>`}</tbody></table></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card chart a-${sel ? areaKey(sel.m) : 'custom'}">
+      <header><h2>${esc(sel ? mName(sel.m) : T('Trend'))}</h2><span class="muted" style="font-size:.85rem">${sel ? dirTxt(sel.m) : ''}</span></header>
+      ${sel ? chart(p, sel, d) : ''}
+      <div class="legend"><span><i style="border-color:var(--ac)"></i>${T('Actual')}</span><span><i style="border-color:var(--ink)"></i>${T('Ramp target')}</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>${T('Final goal')}</span></div>
+    </section>
+    <section class="card">
+      <header><h2>${T('30 / 60 / 90 checkpoint review')}</h2><span class="muted" style="font-size:.85rem">${T("Phase average vs. that phase's target")}</span></header>
+      <div class="tbl-wrap"><table class="heat"><thead><tr><th>${T('Metric')}</th>${PHASES.slice(0, 3).map((x, i) => `<th class="ph${i + 1}" style="text-align:center">${T(x.label)} · ${T('{p}% of goal', { p: Math.round(p.ramp[i] * 100) })}</th>`).join('')}</tr></thead><tbody>${heatRows}</tbody></table></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <header><h2>${T('Log results')}</h2><span class="muted" style="font-size:.85rem">${T('Leave a metric blank to skip it')}</span></header>
+      <form class="logform" id="logForm">
+        <div class="row"><label class="f" style="width:180px">${T('Date')}<input type="date" id="logDate" value="${todayISO()}" ${ro ? 'disabled' : ''}></label>
+          <label class="f" style="flex:1;min-width:180px">${T('Note (optional)')}<input type="text" id="logNote" placeholder="${esc(T('e.g. new script rolled out'))}" ${ro ? 'disabled' : ''}></label></div>
+        <div class="loggrid">${p.metrics.map((m) => `<label class="f">${esc(mName(m))} <span>(${esc(unitLabel(m.unit))})</span><input type="number" step="any" id="log_${esc(m.id)}" data-mid="${esc(m.id)}" ${ro ? 'disabled' : ''}></label>`).join('')}</div>
+        <div class="row"><button class="btn primary" type="submit" ${ro ? 'disabled' : ''}>${T('Save results')}</button>${p.demo ? `<span class="muted" style="font-size:.85rem">${T('The sample is read-only.')}</span>` : ''}</div>
+      </form>
+    </section>
+    <section class="card">
+      <header><h2>${T('Recent entries')}</h2><span class="muted" style="font-size:.85rem">${T('{n} total', { n: entriesFor(p).length })}</span></header>
+      <div class="tbl-wrap"><table><thead><tr><th class="n">${T('Date')}</th><th class="n">${T('Day')}</th><th>${T('Metric')}</th><th class="n">${T('Value')}</th><th class="n">${T('Attain.')}</th><th>${T('Note')}</th><th></th></tr></thead>
+      <tbody>${entryRows || `<tr><td colspan="7" class="muted">${T('No results logged yet. Use the form to add the first ones.')}</td></tr>`}</tbody></table></div>
+    </section>
+  </div>
+
+  <div class="row">
+    <button class="btn" data-action="view" data-view="guide">${T('Export for Tableau')}</button>
+    ${ro ? '' : `<button class="btn" data-action="edit">${T('Edit goals and metrics')}</button>
+    <button class="btn danger ${ui.armed === 'p' + p.id ? 'armed' : ''}" data-action="delProgram">${T('Delete program')}</button>`}
+  </div>`;
+}
+
+function chart(p, r, today) {
+  const W = 640, H = 250, L = 56, R = 14, T0 = 14, B = 30;
+  const m = r.m;
+  const lastDay = r.entries.length ? r.entries.at(-1).day : 0;
+  const maxDay = Math.min(Math.max(90, lastDay + 4, today + 2), 180);
+  const tg = [0, 1, 2, 3].map((i) => targetVal(m, pctFor(p, i)));
+  const vals = r.entries.filter((e) => e.day <= maxDay).map((e) => +e.value);
+  let lo = Math.min(...vals, ...tg), hi = Math.max(...vals, ...tg);
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw)), nn = raw / mag;
+  const step = (nn < 1.5 ? 1 : nn < 3 ? 2 : nn < 7 ? 5 : 10) * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = (d) => L + (d / maxDay) * (W - L - R);
+  const y = (v) => T0 + (1 - (v - lo) / (hi - lo)) * (H - T0 - B);
+  let g = '';
+  [[1, 30, 'var(--p1)'], [31, 60, 'var(--p2)'], [61, 90, 'var(--p3)']].forEach(([a, b, c]) => { g += `<rect x="${x(a - 1)}" y="${T0}" width="${x(b) - x(a - 1)}" height="${H - T0 - B}" fill="${c}" fill-opacity="0.07"/>`; });
+  for (let v = lo; v <= hi + step / 2; v += step) {
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
+    g += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">${esc(fmt(round(v, 2), m.unit === '%' || m.unit === '$' ? m.unit : '#'))}</text>`;
+  }
+  [0, 30, 60, 90].concat(maxDay > 120 ? [120] : []).concat(maxDay > 150 ? [150] : []).forEach((d) => {
+    g += `<text x="${x(d)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">${d === 0 ? T('Day {d}', { d: 0 }) : d}</text>`;
+  });
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(m.goal)}" y2="${y(m.goal)}" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="1.2"/>`;
+  const segs = [[0, 30, tg[0]], [30, 60, tg[1]], [60, 90, tg[2]], [90, maxDay, tg[3]]];
+  let path = '';
+  segs.forEach(([a, b, v], i) => { path += (i ? 'L' : 'M') + x(a) + ',' + y(v) + 'L' + x(b) + ',' + y(v); });
+  g += `<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+  if (today >= 1 && today <= maxDay) g += `<line x1="${x(today)}" x2="${x(today)}" y1="${T0}" y2="${H - B}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 3"/><text x="${x(today) + 4}" y="${T0 + 11}" font-size="11" fill="var(--accent)">${T('today')}</text>`;
+  const pts = r.entries.filter((e) => e.day >= 0 && e.day <= maxDay).map((e) => [x(e.day), y(+e.value), e]);
+  if (pts.length > 1) g += `<polyline points="${pts.map((q) => q[0] + ',' + q[1]).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  pts.forEach(([px, py, e], i) => {
+    const a = attain(m, +e.value, pctFor(p, phaseIdx(e.day)));
+    g += `<circle cx="${px}" cy="${py}" r="${i === pts.length - 1 ? 4.5 : 3}" fill="${i === pts.length - 1 ? 'var(--ac)' : 'var(--surface)'}" stroke="var(--ac)" stroke-width="1.6"><title>${esc(e.date)} · ${T('day')} ${e.day} · ${esc(fmt(+e.value, m.unit))} (${pct(a)} ${T('of target)')}</title></circle>`;
+  });
+  if (!pts.length) g += `<text x="${(L + W - R) / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="var(--muted)">${T('No results logged for this metric yet')}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(mName(m))}">${g}</svg>`;
+}
+
+// ---------- wizard (decision tree) ----------
+const WZ_STEPS = ['Basics', 'Type of work', 'Priorities', 'Metrics', 'Goals & ramp', 'Review'];
+function newWizard(prog) { const w = newWizard0(prog); w.agree = termsAgreed() || !isShared(); return w; }
+function newWizard0(prog) {
+  if (prog) return { step: 4, editingId: prog.id, d: JSON.parse(JSON.stringify({ vendor: prog.vendor, team: prog.team || '', owner: prog.owner || '', start: prog.start, role: prog.role, focus: prog.focus || [], rampKey: prog.rampKey || 'steady', ramp: prog.ramp, metrics: prog.metrics })), picked: true, err: '', custom: { name: '', unit: '#', dir: 'up' } };
+  return { step: 0, editingId: null, d: { vendor: '', team: '', owner: '', start: todayISO(), role: null, focus: [], rampKey: 'steady', ramp: RAMPS.steady.pcts, metrics: [] }, picked: false, err: '', custom: { name: '', unit: '#', dir: 'up' } };
+}
+function suggestions(w) {
+  const lib = (LIB[w.d.role] || LIB.other).map(([name, unit, dir, goal, focus]) => ({ id: 'lib_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '_'), name, unit, dir, goal, focus, weight: w.d.focus.includes(focus) ? 3 : 1 }));
+  return lib.sort((a, b) => (w.d.focus.includes(b.focus) ? 1 : 0) - (w.d.focus.includes(a.focus) ? 1 : 0));
+}
+function renderWizard() {
+  const w = ui.wz, d = w.d;
+  const stepsHtml = WZ_STEPS.map((s, i) => `<li class="${i === w.step ? 'on' : i < w.step ? 'done' : ''}">${T(s)}</li>`).join('');
+  const dirLow = (m) => m.dir === 'up' ? T('higher is better') : T('lower is better');
+  let body = '';
+  if (w.step === 0) body = `
+    <p class="q">${T('Who are you tracking?')}</p>
+    <p class="muted">${T('One program covers one vendor team ramping on one line of work. Track the team as a whole, not individual agents.')}</p>
+    <div class="loggrid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+      <label class="f">${T('Vendor name')}<input type="text" id="wz_vendor" data-f="vendor" value="${esc(d.vendor)}" placeholder="${esc(T('e.g. Acme Outsourcing'))}"></label>
+      <label class="f">${T('Team or site')} <span>${T('(optional)')}</span><input type="text" id="wz_team" data-f="team" value="${esc(d.team)}" placeholder="${esc(T('e.g. Spanish chat, Bogotá'))}"></label>
+      <label class="f">${T('Program owner')} <span>${T('(optional)')}</span><input type="text" id="wz_owner" data-f="owner" value="${esc(d.owner)}" placeholder="${esc(T('Who reviews the results'))}"></label>
+      <label class="f">${T('Day 1 of the 90 days')}<input type="date" id="wz_start" data-f="start" value="${esc(d.start)}"></label>
+    </div>`;
+  else if (w.step === 1) body = `
+    <p class="q">${T('What kind of work is this vendor doing?')}</p>
+    <p class="muted">${T("This picks the metric suggestions you'll see next. You can always add your own.")}</p>
+    <div class="choices">${Object.entries(ROLES).map(([k, r]) => `<button type="button" class="choice fchoice a-${ROLE_AREA[k]}" data-action="wzRole" data-k="${k}" aria-pressed="${d.role === k}"><b>${T(r.label)}</b><small>${T(r.hint)}</small></button>`).join('')}</div>`;
+  else if (w.step === 2) body = `
+    <p class="q">${T('What matters most in the first 90 days?')}</p>
+    <p class="muted">${T('Choose one or more. Metrics in these areas get recommended and weighted higher in the score.')}</p>
+    <div class="choices">${Object.entries(FOCUS).map(([k, l]) => `<button type="button" class="choice fchoice a-${k}" data-action="wzFocus" data-k="${k}" aria-pressed="${d.focus.includes(k)}"><b>${T(l)}</b><small>${T(FOCUS_HINT[k])}</small></button>`).join('')}</div>`;
+  else if (w.step === 3) {
+    const sug = suggestions(w);
+    const ids = new Set(d.metrics.map((m) => m.id));
+    const custom = d.metrics.filter((m) => !sug.some((s) => s.id === m.id));
+    body = `
+    <p class="q">${T('Which metrics do you want to measure?')}</p>
+    <p class="muted">${T('Pick 3 to 7 for a focused review. Recommended ones match your priorities.')}</p>
+    <div class="mlist">${sug.map((s) => `<label class="mopt"><input type="checkbox" data-action="wzPick" data-id="${s.id}" ${ids.has(s.id) ? 'checked' : ''}>
+      <span><i class="dot a-${s.focus}"></i><b>${esc(mName(s))}</b> <span class="muted" style="font-size:.85rem">· ${esc(T(FOCUS[s.focus]))} · ${dirLow(s)} · ${T('typical goal {g}', { g: esc(fmt(s.goal, s.unit)) })}</span></span>
+      ${d.focus.includes(s.focus) ? `<span class="tag">${T('Recommended')}</span>` : '<span></span>'}</label>`).join('')}
+      ${custom.map((m) => `<label class="mopt"><input type="checkbox" data-action="wzPick" data-id="${esc(m.id)}" checked><span><i class="dot a-custom"></i><b>${esc(mName(m))}</b> <span class="muted" style="font-size:.85rem">· ${T('your metric')} · ${dirLow(m)}</span></span><span class="tag">${T('Custom')}</span></label>`).join('')}
+    </div>
+    <div class="card" style="background:var(--sunk);border:0">
+      <h3 style="margin-bottom:10px">${T('Add your own metric')}</h3>
+      <div class="row">
+        <label class="f" style="flex:2;min-width:180px">${T('Metric name')}<input type="text" id="wz_cname" data-c="name" value="${esc(w.custom.name)}" placeholder="${esc(T('e.g. Orders entered without errors'))}"></label>
+        <label class="f" style="width:110px">${T('Unit')}<select id="wz_cunit" data-c="unit">${['#', '%', '$', 'sec', 'min', 'hrs', 'pts'].map((u) => `<option value="${u}" ${w.custom.unit === u ? 'selected' : ''}>${unitLabel(u)}</option>`).join('')}</select></label>
+        <label class="f" style="width:170px">${T('Better when')}<select id="wz_cdir" data-c="dir"><option value="up" ${w.custom.dir === 'up' ? 'selected' : ''}>${T('Higher')}</option><option value="down" ${w.custom.dir === 'down' ? 'selected' : ''}>${T('Lower')}</option></select></label>
+        <button type="button" class="btn" data-action="wzAddCustom">${T('Add metric')}</button>
+      </div>
+    </div>`;
+  } else if (w.step === 4) {
+    body = `
+    <p class="q">${T('Set the goal and how fast they should ramp')}</p>
+    <p class="muted">${T('ramp.help')}</p>
+    <div class="choices">${Object.entries(RAMPS).map(([k, r]) => `<button type="button" class="choice" data-action="wzRamp" data-k="${k}" aria-pressed="${d.rampKey === k}"><b>${T(r.label)}: ${r.pcts.map((x) => Math.round(x * 100) + '%').join(' / ')}</b><small>${T(r.hint)}</small></button>`).join('')}</div>
+    <div>
+      <div class="goalrow head"><span>${T('Metric')}</span><span>${T('Better when')}</span><span>${T('Goal')}</span><span>${T('Unit')}</span><span>${T('Weight')}</span><span>${T('Day 30 / 60 / 90 targets')}</span></div>
+      ${d.metrics.map((m, i) => `<div class="goalrow">
+        <b class="gname"><i class="dot a-${areaKey(m)}"></i>${esc(mName(m))}</b>
+        <select id="g_dir_${i}" data-g="${i}" data-k="dir" aria-label="${T('Better when')}"><option value="up" ${m.dir === 'up' ? 'selected' : ''}>${T('Higher')}</option><option value="down" ${m.dir === 'down' ? 'selected' : ''}>${T('Lower')}</option></select>
+        <input type="number" step="any" id="g_goal_${i}" data-g="${i}" data-k="goal" value="${esc(m.goal)}" aria-label="${T('Goal')}">
+        <span class="muted">${esc(unitLabel(m.unit))}</span>
+        <select id="g_w_${i}" data-g="${i}" data-k="weight" aria-label="${T('Weight')}">${[1, 2, 3].map((x) => `<option value="${x}" ${+m.weight === x ? 'selected' : ''}>${x}${x === 3 ? ' ' + T('high') : x === 1 ? ' ' + T('low') : ''}</option>`).join('')}</select>
+        <span class="ramp-prev" id="rp_${i}">${+m.goal > 0 ? rampPreview({ ...m, goal: +m.goal }, d.ramp) : '—'}</span></div>`).join('')}
+    </div>`;
+  } else {
+    body = `
+    <p class="q">${w.editingId ? T('Review and save changes') : T('Review and create the program')}</p>
+    <div class="card review"><dl>
+      <dt>${T('Vendor')}</dt><dd>${esc(d.vendor)}${d.team ? ' · ' + esc(d.team) : ''}</dd>
+      <dt>${T('Owner')}</dt><dd>${esc(d.owner || '—')}</dd>
+      <dt>${T('Work type')}</dt><dd>${esc(T(ROLES[d.role]?.label))}</dd>
+      <dt>${T('Priorities')}</dt><dd>${d.focus.map((f) => T(FOCUS[f])).join(', ')}</dd>
+      <dt>${T('90-day window')}</dt><dd class="num">${esc(d.start)} → ${esc(addDays(d.start, 89))}</dd>
+      <dt>${T('Ramp')}</dt><dd>${esc(T(RAMPS[d.rampKey].label))}: ${T('{pcts} of goal at days 30 / 60 / 90', { pcts: d.ramp.map((x) => Math.round(x * 100) + '%').join(' / ') })}</dd>
+    </dl></div>
+    <div class="tbl-wrap"><table><thead><tr><th>${T('Metric')}</th><th class="n">${T('Day 30')}</th><th class="n">${T('Day 60')}</th><th class="n">${T('Day 90 goal')}</th><th class="n">${T('Weight')}</th></tr></thead>
+    <tbody>${d.metrics.map((m) => `<tr><td><b>${esc(mName(m))}</b> <span class="dir">${dirLow(m)}</span></td>${d.ramp.map((x) => `<td class="n">${fmt(targetVal({ ...m, goal: +m.goal }, x), m.unit)}</td>`).join('')}<td class="n">${m.weight}</td></tr>`).join('')}</tbody></table></div>
+    <p class="muted" style="font-size:.88rem">${T('rule.day90')}</p>
+    <div class="disclaimer"><b>${T('Before you create this plan')}</b> ${T('terms.results')}</div>
+    ${isShared() ? `<label class="ack"><input type="checkbox" id="wzAgree" ${w.agree ? 'checked' : ''}><span>${T('tc.agree.shared')} <a href="#demo" data-action="terms">${T('Terms & conditions')}</a></span></label>` : ''}`;
+  }
+  return `<div class="wz">
+    <div class="row" style="justify-content:space-between;align-items:center"><h1>${w.editingId ? T('Edit program') : T('New vendor program')}</h1><button class="btn ghost" data-action="wzCancel">${T('Cancel')}</button></div>
+    <ol class="steps">${stepsHtml}</ol>
+    <section class="card" style="display:grid;gap:14px">${body}</section>
+    ${w.err ? `<p class="err" role="alert">${esc(w.err)}</p>` : ''}
+    <div class="wz-nav"><button class="btn" data-action="wzBack" ${w.step === 0 ? 'disabled' : ''}>${T('Back')}</button>
+      ${w.step < 5 ? `<button class="btn primary" data-action="wzNext">${T('Continue')}</button>` : `<button class="btn primary" id="wzSaveBtn" data-action="wzSave" ${w.agree ? '' : 'disabled'}>${w.editingId ? T('Save changes') : T('Create program')}</button>`}</div>
+  </div>`;
+}
+function rampPreview(m, ramp) { return ramp.map((x) => esc(fmt(targetVal(m, x), m.unit))).join(' / '); }
+function wzValidate(w) {
+  const d = w.d;
+  if (w.step === 0) { if (!d.vendor.trim()) return T('Enter the vendor name.'); if (!/^\d{4}-\d{2}-\d{2}$/.test(d.start)) return T('Choose the first day of the 90-day window.'); }
+  if (w.step === 1 && !d.role) return T('Choose the type of work.');
+  if (w.step === 2 && !d.focus.length) return T('Choose at least one priority.');
+  if (w.step === 3 && !d.metrics.length) return T('Pick at least one metric.');
+  if (w.step === 4) { const bad = d.metrics.find((m) => !(+m.goal > 0)); if (bad) return T('Enter a goal above zero for {m}.', { m: mName(bad) }); }
+  return '';
+}
+
+// ---------- export (columns and values stay in English for stable Tableau fields) ----------
+function csvCell(v) { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function toCSV(rows) { return rows.map((r) => r.map(csvCell).join(',')).join('\n') + '\n'; }
+function exportScope() { return ui.exportScope === 'current' ? [getProgram(ui.progId)] : store.programs.length ? store.programs : [DEMO.program]; }
+function resultsCSV() {
+  const rows = [['program_id', 'vendor', 'team', 'owner', 'work_type', 'start_date', 'metric_id', 'metric', 'focus_area', 'unit', 'direction', 'weight', 'goal',
+    'entry_date', 'day_number', 'phase', 'phase_target_pct', 'target_value', 'actual_value', 'attainment_pct', 'status', 'note']];
+  for (const p of exportScope()) {
+    const mById = Object.fromEntries(p.metrics.map((m) => [m.id, m]));
+    for (const e of entriesFor(p).slice().sort((a, b) => a.date.localeCompare(b.date))) {
+      const m = mById[e.metricId]; if (!m) continue;
+      const dn = dayNum(p.start, e.date), pi = phaseIdx(dn);
+      const pc = pctFor(p, pi), a = pi < 0 ? null : attain(m, +e.value, pc);
+      rows.push([p.id, p.vendor, p.team, p.owner, ROLES[p.role]?.label, p.start, m.id, m.name, FOCUS[m.focus] || 'Custom', m.unit, m.dir === 'up' ? 'Higher is better' : 'Lower is better', m.weight, m.goal,
+        e.date, dn, pi < 0 ? 'Before start' : PHASES[pi].label, pc, round(targetVal(m, pc), 4), e.value, a == null ? '' : round(a * 100, 1), a == null ? '' : STATUS[statusOf(a)], e.note]);
+    }
+  }
+  return toCSV(rows);
+}
+function targetsCSV() {
+  const rows = [['program_id', 'vendor', 'team', 'metric_id', 'metric', 'unit', 'direction', 'weight', 'phase', 'day_start', 'day_end', 'phase_start_date', 'phase_end_date', 'target_pct', 'target_value', 'goal']];
+  for (const p of exportScope()) for (const m of p.metrics) PHASES.slice(0, 3).forEach((ph, i) => {
+    rows.push([p.id, p.vendor, p.team, m.id, m.name, m.unit, m.dir === 'up' ? 'Higher is better' : 'Lower is better', m.weight, ph.label, ph.start, ph.end,
+      addDays(p.start, ph.start - 1), addDays(p.start, ph.end - 1), p.ramp[i], round(targetVal(m, p.ramp[i]), 4), m.goal]);
+  });
+  return toCSV(rows);
+}
+async function offer(name, text) {
+  ui.exportText = text; ui.exportName = name; render();
+  try {
+    const dl = await window.claude?.use?.('downloads');
+    if (!dl) {
+      if (window.claude) { toast(T("Download isn't available here. Copy the text below instead.")); return; }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast(T('Downloaded {f}', { f: name })); return;
+    }
+    await dl.save({ filename: name, data: text });
+    toast(T('Saved {f}', { f: name }));
+  } catch (e) { if (e?.code !== 'declined' && e?.code !== 'cancelled') toast(T("The file wasn't saved. You can copy the text below.")); }
+}
+
+const CODE_EN = `// Attainment (recomputes if you edit goals in Tableau)
+IF [Direction] = "Higher is better"
+THEN [Actual Value] / [Target Value]
+ELSE [Target Value] / [Actual Value] END
+
+// Weighted proficiency score
+SUM([Weight] * MIN([Attainment], 1.2)) / SUM([Weight])
+
+// Status
+IF [Attainment] >= 1 THEN "On track"
+ELSEIF [Attainment] >= 0.9 THEN "Fine-tune"
+ELSE "Needs support" END
+
+// Day 90 verdict (filter Phase = "Days 61–90")
+IF [Weighted proficiency score] >= 1
+ AND MIN([Attainment]) >= 0.9 THEN "Proficient"
+ELSE "Extend ramp with support plan" END`;
+const CODE_ES = CODE_EN.replace('// Attainment (recomputes if you edit goals in Tableau)', '// Cumplimiento (se recalcula si editas metas en Tableau)')
+  .replace('// Weighted proficiency score', '// Puntaje ponderado de competencia').replace('// Status', '// Estado')
+  .replace('// Day 90 verdict (filter Phase = "Days 61–90")', '// Veredicto del día 90 (filtra Phase = "Days 61–90")');
+
+function renderGuide() {
+  const scopeAll = ui.exportScope !== 'current';
+  const usingSample = scopeAll && !store.programs.length;
+  return `<div class="guide">
+  <section class="card">
+    <header><h1>${T('Export for Tableau')}</h1></header>
+    <p>${T('Export two tidy CSV files and connect Tableau to them. Every number on the scorecard is calculated in the export too, so Tableau shows the same results.')}</p>
+    <div class="row" style="margin-top:14px">
+      <label class="f" style="width:240px">${T('Programs')}<select id="expScope"><option value="all" ${scopeAll ? 'selected' : ''}>${T('All programs')}</option><option value="current" ${!scopeAll ? 'selected' : ''}>${T('Only {v}', { v: esc(dv(getProgram(ui.progId), 'vendor')) })}</option></select></label>
+      <button class="btn primary" data-action="exp" data-k="results">${T('Download results CSV')}</button>
+      <button class="btn" data-action="exp" data-k="targets">${T('Download ramp targets CSV')}</button>
+    </div>
+    ${usingSample ? `<p class="muted" style="margin-top:8px;font-size:.88rem">${T('No programs exist yet, so the export contains the sample program.')}</p>` : ''}
+    ${LANG === 'es' ? `<p class="muted" style="margin-top:8px;font-size:.88rem">${T('csv.note')}</p>` : ''}
+    ${ui.exportText ? `<div style="margin-top:14px;display:grid;gap:8px"><div class="row" style="justify-content:space-between;align-items:center"><b class="mono">${esc(ui.exportName)}</b><button class="btn" data-action="copy">${T('Copy CSV')}</button></div>
+      <textarea id="expText" rows="8" readonly>${esc(ui.exportText)}</textarea></div>` : ''}
+  </section>
+  <div class="grid2">
+  <section class="card">
+    <h2>${T('Build the Tableau workbook')}</h2>
+    <ol><li>${T('tab.1')}</li><li>${T('tab.2')}</li><li>${T('tab.3')}</li></ol>
+    <pre class="code">${esc(LANG === 'es' ? CODE_ES : CODE_EN)}</pre>
+    <ol start="4"><li>${T('tab.4')}</li><li>${T('tab.5')}</li><li>${T('tab.6')}</li><li>${T('tab.7')}</li></ol>
+  </section>
+  <section class="card">
+    <h2>${T('Make it live with Salesforce')}</h2>
+    <p>${T('sf.intro')}</p>
+    <ul><li>${T('sf.1')}</li><li>${T('sf.2')}</li><li>${T('sf.3')}</li></ul>
+    <p>${T('sf.4')}</p>
+    <h3 style="margin-top:16px">${T('Column reference')}</h3>
+    <div class="tbl-wrap"><table><tbody>
+      <tr><td class="mono">day_number</td><td>${T('col.day')}</td></tr>
+      <tr><td class="mono">phase_target_pct</td><td>${T('col.pct')}</td></tr>
+      <tr><td class="mono">target_value</td><td>${T('col.target')}</td></tr>
+      <tr><td class="mono">attainment_pct</td><td>${T('col.att')}</td></tr>
+    </tbody></table></div>
+  </section>
+  </div></div>`;
+}
+
+// ---------- events ----------
+document.addEventListener('click', async (ev) => {
+  const el = ev.target.closest('[data-action]'); if (!el) return;
+  const a = el.dataset.action;
+  if (a !== 'delEntry' && a !== 'delProgram') ui.armed = null;
+  const w = ui.wz;
+  switch (a) {
+    case 'lang': {
+      LANG = el.dataset.lang; try { localStorage.setItem('vrt.lang', LANG); } catch {} if (ui.wz) ui.wz.err = ''; renderStatic(); render(); renderModal(); renderTcNote();
+      break;
+    }
+    case 'privacy': openPrivacy(); break;
+    case 'terms': openModal({ type: 'terms' }); break;
+    case 'tcNoteOk': agreeTerms(); renderTcNote(); break;
+    case 'feedback': if (ui.fb?.sent) ui.fb = null; openModal({ type: 'feedback' }); break;
+    case 'modalClose': closeModal(); break;
+    case 'delNext': if (ui.modal?.ack || ui.modal?.kind === 'all') { ui.modal.step = 2; renderModal(); } break;
+    case 'delExport': { const m = ui.modal; closeModal(); ui.exportScope = m?.kind === 'program' ? 'current' : 'all'; ui.view = 'guide'; ui.exportText = ''; render(); break; }
+    case 'delConfirm': {
+      const m = ui.modal; if (!m || m.step !== 2 || (m.kind === 'all' ? !m.ack2 : !m.ack)) break;
+      if (m.kind === 'all') {
+        closeModal();
+        try { await store.deleteAll(); ui.progId = null; ui.view = 'program'; ui.wz = null; ui.fb = null; render(); store.clearLocal(); tcMem = null; toast(T('Your data was deleted.')); renderTcNote(); }
+        catch { toast(T("Couldn't delete everything. Check your connection and try again.")); }
+        break;
+      }
+      closeModal();
+      if (m.kind === 'entry') { try { await store.deleteEntry(m.id); toast(T('Entry deleted')); } catch { toast(T("Couldn't delete the entry. Try again.")); } }
+      else { ui.progId = null; try { await store.deleteProgram(m.id); toast(T('Program deleted')); } catch { toast(T("Couldn't delete the program. Try again.")); } render(); }
+      break;
+    }
+    case 'fbRate': fbState().rating = +el.dataset.n; fbState().err = ''; renderModal(); break;
+    case 'fbGh': if (!fbValid()) { ev.preventDefault(); fbState().err = T('fb.empty'); renderModal(); } else { ui.fb = { ...fbState(), sent: true }; setTimeout(renderModal, 300); } break;
+    case 'fbCopy': {
+      if (!fbValid()) { fbState().err = T('fb.empty'); renderModal(); break; }
+      try { await navigator.clipboard.writeText(fbText()); toast(T('Feedback copied')); } catch { toast(T("Couldn't copy. Select the text in the boxes and copy it.")); }
+      break;
+    }
+    case 'fbSend': {
+      if (!fbValid()) { fbState().err = T('fb.empty'); renderModal(); break; }
+      const f = fbState(); el.disabled = true;
+      const fields = { rating: f.rating || null, comment: f.comment.trim().slice(0, 4000), contact: f.contact.trim().slice(0, 200) };
+      const jobs = [];
+      if (FEEDBACK_ENDPOINT) jobs.push(sendFeedbackToOwner({ app: 'Vendor Ramp Tracker', page: location.href, language: LANG, ...fields, submitted: new Date().toISOString() }));
+      if (store.mode === 'db') jobs.push(store.addFeedback({ ...fields, lang: LANG, createdAt: new Date().toISOString() }).then(() => true));
+      const done = await Promise.allSettled(jobs);
+      if (done.some((d) => d.status === 'fulfilled' && d.value)) { ui.fb = { ...f, sent: true }; renderModal(); }
+      else { el.disabled = false; f.err = T("fb.failed"); renderModal(); }
+      break;
+    }
+    case 'view': ui.view = el.dataset.view; ui.exportText = ''; render(); break;
+    case 'new': ui.wz = newWizard(); ui.view = 'wizard'; render(); $('#demo').scrollIntoView(); break;
+    case 'edit': ui.wz = newWizard(getProgram(ui.progId)); ui.view = 'wizard'; render(); $('#demo').scrollIntoView(); break;
+    case 'metric': ui.metricId = el.dataset.id; render(); break;
+    case 'playDemo': ui.view = 'program'; ui.progId = 'demo'; ui.metricId = null; ui.demoDay = 1; startPlay(); break;
+    case 'play': if (ui.playing) stopPlay(); else { if (ui.demoDay >= 98) ui.demoDay = 1; startPlay(); } break;
+    case 'delEntry': {
+      const p = getProgram(ui.progId), e = entriesFor(p).find((x) => x.id === el.dataset.id); if (!e) break;
+      const m = p.metrics.find((x) => x.id === e.metricId);
+      openModal({ type: 'delete', kind: 'entry', id: e.id, label: (m ? mName(m) : '') + ' · ' + e.date + ' · ' + fmt(+e.value, m?.unit), step: 1, ack: false });
+      break;
+    }
+    case 'delAll': openModal({ type: 'delete', kind: 'all', step: 1, ack: false, ack2: false }); break;
+    case 'delProgram': {
+      const p = getProgram(ui.progId); if (!p || p.demo) break;
+      openModal({ type: 'delete', kind: 'program', id: p.id, label: p.vendor + (p.team ? ' · ' + p.team : ''), count: entriesFor(p).length, step: 1, ack: false });
+      break;
+    }
+    case 'wzCancel': ui.wz = null; ui.view = 'program'; render(); break;
+    case 'wzRole': if (w.d.role !== el.dataset.k) { w.d.role = el.dataset.k; w.picked = false; w.d.metrics = w.d.metrics.filter((m) => !m.id.startsWith('lib_')); } w.err = ''; render(); break;
+    case 'wzFocus': { const k = el.dataset.k; w.d.focus = w.d.focus.includes(k) ? w.d.focus.filter((f) => f !== k) : [...w.d.focus, k]; w.picked = false; w.err = ''; render(); break; }
+    case 'wzRamp': w.d.rampKey = el.dataset.k; w.d.ramp = RAMPS[el.dataset.k].pcts; render(); break;
+    case 'wzPick': {
+      const id = el.dataset.id;
+      if (el.checked) { const s = suggestions(w).find((x) => x.id === id); if (s && !w.d.metrics.some((m) => m.id === id)) w.d.metrics.push(s); }
+      else w.d.metrics = w.d.metrics.filter((m) => m.id !== id);
+      w.err = ''; render(); break;
+    }
+    case 'wzAddCustom': {
+      const c = w.custom; if (!c.name.trim()) { w.err = T('Give your metric a name.'); render(); break; }
+      w.d.metrics.push({ id: 'c_' + uid(), name: c.name.trim(), unit: c.unit, dir: c.dir, goal: '', weight: 2, focus: 'custom' });
+      w.custom = { name: '', unit: '#', dir: 'up' }; w.err = ''; render(); break;
+    }
+    case 'wzBack': w.step = Math.max(0, w.step - 1); w.err = ''; render(); break;
+    case 'wzNext': {
+      const err = wzValidate(w); w.err = err; if (err) { render(); break; }
+      w.step++;
+      if (w.step === 3 && !w.picked) { const rec = suggestions(w).filter((s) => w.d.focus.includes(s.focus)); const keep = w.d.metrics.filter((m) => !m.id.startsWith('lib_')); w.d.metrics = [...rec, ...keep]; w.picked = true; }
+      render(); $('#demo').scrollIntoView(); break;
+    }
+    case 'wzSave': {
+      if (!w.agree) { w.err = T('tc.agree.err'); render(); break; }
+      if (!store.canWrite) { w.err = T("You don't have permission to save programs here."); render(); break; }
+      const d = w.d;
+      const prog = { id: w.editingId || 'p_' + uid(), vendor: d.vendor.trim(), team: d.team.trim(), owner: d.owner.trim(), role: d.role, focus: d.focus, start: d.start,
+        rampKey: d.rampKey, ramp: d.ramp, metrics: d.metrics.map((m) => ({ id: m.id, name: m.name, unit: m.unit, dir: m.dir, goal: +m.goal, weight: +m.weight, focus: m.focus })) };
+      prog.createdAt = (w.editingId && getProgram(w.editingId)?.createdAt) || new Date().toISOString();
+      el.disabled = true;
+      try { await store.saveProgram(prog); ui.progId = prog.id; ui.wz = null; ui.view = 'program'; toast(w.editingId ? T('Changes saved') : T('Program created')); render(); $('#demo').scrollIntoView(); }
+      catch (e) { el.disabled = false; w.err = e?.code === 'invalid_argument' ? T("You don't have permission to save programs here.") : T("The program wasn't saved. Check your connection and try again."); render(); }
+      break;
+    }
+    case 'exp': offer(el.dataset.k === 'results' ? 'vendor_results.csv' : 'vendor_ramp_targets.csv', el.dataset.k === 'results' ? resultsCSV() : targetsCSV()); break;
+    case 'copy': {
+      const t = $('#expText');
+      try { await navigator.clipboard.writeText(ui.exportText); toast(T('CSV copied')); } catch { t.focus(); t.select(); toast(T('Press Ctrl+C (or ⌘C) to copy')); }
+      break;
+    }
+  }
+});
+document.addEventListener('input', (ev) => {
+  const t = ev.target, w = ui.wz;
+  if (t.id === 'demoRange') { const b = t.parentElement.querySelector('b.num'); if (b) b.textContent = T('Day {d}', { d: t.value }); return; }
+  if (t.dataset.fb) { const f = fbState(); f[t.dataset.fb] = t.value; if (f.err && fbValid()) { f.err = ''; const er = $('#privBox .err'); if (er) er.remove(); } const gh = $('#fbGh'); if (gh) gh.href = fbUrl(); return; }
+  if (w && t.dataset.f) w.d[t.dataset.f] = t.value;
+  if (w && t.dataset.c) w.custom[t.dataset.c] = t.value;
+  if (w && t.dataset.g != null) {
+    const m = w.d.metrics[+t.dataset.g]; m[t.dataset.k] = t.value;
+    const rp = document.getElementById('rp_' + t.dataset.g); if (rp) rp.innerHTML = +m.goal > 0 ? rampPreview({ ...m, goal: +m.goal }, w.d.ramp) : '—';
+  }
+});
+document.addEventListener('change', (ev) => {
+  const t = ev.target;
+  if (t.id === 'progSel') { ui.progId = t.value; ui.metricId = null; ui.armed = null; ui.exportText = ''; render(); }
+  if (t.id === 'expScope') { ui.exportScope = t.value; ui.exportText = ''; render(); }
+  if (t.id === 'demoRange') { stopPlay(); ui.demoDay = +t.value; render(); }
+  if (t.id === 'wzAgree' && ui.wz) { ui.wz.agree = t.checked; const b = $('#wzSaveBtn'); if (b) b.disabled = !t.checked; }
+  if (t.id === 'delAck2' && ui.modal) { ui.modal.ack2 = t.checked; const b = $('#delGo'); if (b) b.disabled = !t.checked; }
+  if (t.id === 'delAck' && ui.modal) { ui.modal.ack = t.checked; const b = $('#delNext'); if (b) b.disabled = !t.checked; }
+  if (t.dataset.fb) { fbState()[t.dataset.fb] = t.value; }
+});
+document.addEventListener('submit', async (ev) => {
+  if (ev.target.id !== 'logForm') return;
+  ev.preventDefault();
+  const p = getProgram(ui.progId); if (!p || p.demo || !store.canWrite) return;
+  const date = $('#logDate').value, note = $('#logNote').value.trim();
+  if (!date) { toast(T('Choose a date for these results.')); return; }
+  const list = [...document.querySelectorAll('#logForm [data-mid]')].filter((i) => i.value !== '' && !isNaN(+i.value))
+    .map((i) => ({ programId: p.id, metricId: i.dataset.mid, date, value: +i.value, note, createdAt: new Date().toISOString() }));
+  if (!list.length) { toast(T('Enter at least one value.')); return; }
+  const btn = ev.target.querySelector('button[type=submit]'); btn.disabled = true;
+  try { await store.addEntries(list); toast(T('Saved {n} result(s) for {d}', { n: list.length, d: date })); }
+  catch (e) { btn.disabled = false; toast(e?.code === 'invalid_argument' ? T("You don't have permission to log results here.") : T("Results weren't saved. Try again.")); }
+});
+
+function startPlay() {
+  clearInterval(ui.playing);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ui.playing = setInterval(() => {
+    if (ui.progId !== 'demo' || ui.view !== 'program') return stopPlay();
+    ui.demoDay = Math.min(98, ui.demoDay + (reduce ? 7 : 1));
+    if (ui.demoDay >= 98) stopPlay(); else render();
+  }, reduce ? 600 : 130);
+  render();
+}
+function stopPlay() { clearInterval(ui.playing); ui.playing = null; render(); }
+
+if (ui.view === 'wizard' || ui.view === 'privacy') ui.view = 'program';
+renderStatic();
+render();
+store.init();
+renderTcNote();
+})();
+</script>
+<script>window.goatcounter={path:function(p){return location.host==="karentinoco13-alt.github.io"?p:location.host+p}};</script>
+<script data-goatcounter="https://karentinoco13.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
